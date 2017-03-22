@@ -3,10 +3,10 @@ Welcome to the SHCD2017 wiki!
 ### TAs
 |Name|E-mail|Github|
 |---|---|---|
-|Gary|chenshj35@qq.com|https://github.com/Durant35|
-|Vincent|vincent.cheung.mcer@gmail.com|https://github.com/VincentCheungM|
-|Rihui-Song|chenshj35@qq.com|https://github.com/Goshin|
-|Goshin|githubjohn@gmail.com|https://github.com/RH-Song|
+|Gary|chenshj35@qq.com|https://github.com/Durant35
+|Vincent|vincent.cheung.mcer@gmail.com|https://github.com/VincentCheungM
+|Rihui-Song|chenshj35@qq.com|https://github.com/Goshin
+|Goshin|githubjohn@gmail.com|https://github.com/RH-Song
 
 ### How to do as group leader?
 + Add a new wiki custom sidebar, name it as your group name
