@@ -5,7 +5,7 @@ Welcome to the SHCD2017 wiki!
 |---|---|---|
 |Gary|chenshj35@qq.com|https://github.com/Durant35
 |Vincent|vincent.cheung.mcer@gmail.com|https://github.com/VincentCheungM
-|Rihui-Song|chenshj35@qq.com|https://github.com/Goshin
+|Rihui-Song|---|https://github.com/Goshin
 |Goshin|githubjohn@gmail.com|https://github.com/RH-Song
 
 ### How to do as group leader?
