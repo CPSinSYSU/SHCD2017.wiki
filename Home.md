@@ -11,5 +11,5 @@ Welcome to the SHCD2017 wiki!
 ### How to do as group leader?
 + Add a new wiki custom sidebar, name it as your group name
 > recommend：Do Not Use Chinese
-+ Add the first part in your group's wiki, list all your members(student ID and Chinese name)
++ Add the first part in your group's wiki, and list all your members(student ID and Chinese name)
 > like the above TAs list
