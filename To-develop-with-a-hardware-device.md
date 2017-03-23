@@ -31,3 +31,6 @@ You should know about the `Protocol` from manual.
 
 ## 0x04 Explain the raw data with protocol
 To explain the raw data with protocol, you may need `memset()` and some data type: `uint8_t`, `uint16_t`...
+
+## (0x05) To have a viewer
+To have a viewer to display your data will be better.
