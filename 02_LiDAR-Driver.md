@@ -1,4 +1,4 @@
-V+ How to write a LiDAR driver as well as a viewer
++ How to write a LiDAR driver as well as a viewer
 
 ## 0x00 What dependencies?
 + GLUT & OpenGL
