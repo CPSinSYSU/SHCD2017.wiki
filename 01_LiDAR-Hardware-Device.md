@@ -1,4 +1,4 @@
-> How to Develop Before Using A LiDAR Hardware Device
++ How to Develop Before Using A LiDAR Hardware Device?
 
 ## 0x00 To get the device work properly 
 First of all, you should look at the manual or data sheet for the device, and power the device with proper voltage(normally: 3.3V, 5V, 12V and 220V). If the voltage is too high, it will burn the device.
