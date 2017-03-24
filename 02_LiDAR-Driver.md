@@ -40,7 +40,7 @@ cd ${your_project_directory}
 > For more dataset: [百度云盘](http://pan.baidu.com/s/1eR6qcX8)`/Lab02-LiDAR Driver/pcap`
 ```shell
 # get in the fold pcap
-# run the python script to replay the pcap
+# run the python script to replay the pcap, it should be python2
 ```
 ```shell
 cd ./pcap
