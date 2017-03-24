@@ -1,3 +1,5 @@
+![logo0](http://i1.piimg.com/567571/17f3a253350d7d2b.png)![logo1](http://i1.piimg.com/567571/f66b867e7cbfc3ba.png)
+
 Welcome to the SHCD2017 wiki!
 
 ### TAs
