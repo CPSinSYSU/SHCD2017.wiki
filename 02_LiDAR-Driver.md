@@ -11,6 +11,14 @@ $ sudo apt­-get install freeglut3­-dev
 
 ## 0x01 How to build the project using **CMake**?
 ```shell
+# under your source file
+# make a folder called 'build' to hold what's built
+# get in the build file
+# cmake the list '../CMakeLists.txt'
+# make by using the file produced by cmake
+```
+```shell
+$ mkdir build
 $ cd build
 $ cmake ..
 $ make
@@ -25,8 +33,12 @@ $ ./build/bin/VELO_32
 + Replay the pcap dataset with the python script, located at `./pcap`
 > For more dataset: [百度云盘](http://pan.baidu.com/s/1eR6qcX8)`/Lab02-LiDAR Driver/pcap`
 ```shell
+# get in the fold pcap
+# run the python script to replay the pcap
+```
+```shell
 $ cd ./pcap
-$ ./replay_pcap.py Vel_32_20161010175610.pcap
+$ python ./replay_pcap.py Vel_32_20161010175610.pcap
 ```
 
 ## 0xFF Q&A
