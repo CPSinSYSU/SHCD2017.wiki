@@ -1,7 +1,26 @@
-+ How to write a LiDAR driver as well as a viewer
+V+ How to write a LiDAR driver as well as a viewer
 
 ## 0x00 What dependencies?
 + 
+
+## 0x01 How to build the project using **CMake**?
+```shell
+$ cd build
+$ cmake ..
+$ make
+```
+
+## 0x02 How to do the simulation?
++ Run your project, located at `./build/bin/VELO_32`
+```shell
+$ cd project-directory
+$ ./build/bin/VELO_32
+```
++ Replay the pcap dataset with the python script, located at `./pcap`
+```shell
+$ cd ./pcap
+$ ./replay_pcap.py Vel_32_20161010175610.pcap
+```
 
 ## 0xFF Q&A
 + [cmake aborts with an error message stating it cannot find GLUT_Xi_LIBRARY and GLUT_Xmu_LIBRARY](https://github.com/victorprad/InfiniTAM/issues/8)
