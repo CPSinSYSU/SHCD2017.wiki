@@ -27,7 +27,7 @@ make
 ## 0x02 How to do the simulation?
 + Run your project, located at `./build/bin/VELO_32`
 ```shell
-cd project-directory
+cd ${your_project_directory}
 ./build/bin/VELO_32
 ```
 + Replay the pcap dataset with the python script, located at `./pcap`
@@ -45,5 +45,5 @@ python ./replay_pcap.py Vel_32_20161010175610.pcap
 + [cmake aborts with an error message stating it cannot find GLUT_Xi_LIBRARY and GLUT_Xmu_LIBRARY](https://github.com/victorprad/InfiniTAM/issues/8)
     + Run the following command to install a needed dependency.
     ```shell
-    $ sudo apt-get install libxmu-dev libxi-dev
+    sudo apt-get install libxmu-dev libxi-dev
     ```
