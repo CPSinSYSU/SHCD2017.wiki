@@ -3,10 +3,10 @@
 ## 0x00 What dependencies?
 + GLUT & OpenGL
 ```shell
-$ sudo apt­-get install build-­essential 
-$ sudo apt­-get install libgl1­-mesa­-dev 
-$ sudo apt­-get install libglu1­-mesa­-dev
-$ sudo apt­-get install freeglut3­-dev
+sudo apt­-get install build-­essential 
+sudo apt­-get install libgl1­-mesa­-dev 
+sudo apt­-get install libglu1­-mesa­-dev
+sudo apt­-get install freeglut3­-dev
 ```
 
 ## 0x01 How to build the project using **CMake**?
@@ -18,17 +18,17 @@ $ sudo apt­-get install freeglut3­-dev
 # make by using the file produced by cmake
 ```
 ```shell
-$ mkdir build
-$ cd build
-$ cmake ..
-$ make
+mkdir build
+cd build
+cmake ..
+make
 ```
 
 ## 0x02 How to do the simulation?
 + Run your project, located at `./build/bin/VELO_32`
 ```shell
-$ cd project-directory
-$ ./build/bin/VELO_32
+cd project-directory
+./build/bin/VELO_32
 ```
 + Replay the pcap dataset with the python script, located at `./pcap`
 > For more dataset: [百度云盘](http://pan.baidu.com/s/1eR6qcX8)`/Lab02-LiDAR Driver/pcap`
@@ -37,8 +37,8 @@ $ ./build/bin/VELO_32
 # run the python script to replay the pcap
 ```
 ```shell
-$ cd ./pcap
-$ python ./replay_pcap.py Vel_32_20161010175610.pcap
+cd ./pcap
+python ./replay_pcap.py Vel_32_20161010175610.pcap
 ```
 
 ## 0xFF Q&A
