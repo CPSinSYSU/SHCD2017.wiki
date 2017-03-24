@@ -3,6 +3,9 @@
 ## 0x00 What dependencies?
 + GLUT & OpenGL
 ```shell
+# install glut and opengl dependency through `apt-get`
+```
+```shell
 sudo apt­-get install build-­essential 
 sudo apt­-get install libgl1­-mesa­-dev 
 sudo apt­-get install libglu1­-mesa­-dev
