@@ -16,6 +16,7 @@ sudo apt­-get install freeglut3­-dev
 `P.S. if you have problem on apt, like the download speed is low, try change the apt source.lists. You can search for 'Ubuntu 16.04换中科大源' or 'Ubuntu 14.04换中科大源'. It depends on your OS version.`
 
 ## 0x01 How to build the project using **CMake**?
+Here, you just need to know that CMake is an auto tool to generate make file.
 ```shell
 # under your source file
 # make a folder called 'build' to hold what's built
