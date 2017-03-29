@@ -50,8 +50,23 @@ sudo chmod u+x run.sh
 cd ./pcap
 python replay_pcap.py Vel_32_WRC_cone.pcap
 ```
++ Or you can replay the pcap dataset by another python script with GUI, will be updated soon.
+```shell
+python pcap_player.py
+```
+And choose the `.pcap` file, then press the `Start` button.
+
 
 ## 0x03 Task
+There is a project `Velodyne_viewer_CMake` with some codes in `velodyneDriver.cpp` need to be modified, from 
+`START TODO` to `END TODO`. Most of them are about how to `translate` data from Lidar to point cloud.
+```cpp
+...
+/* START TODO:... */
+// modify codes here
+/* END TODO:... */
+...
+```
 + Implement the **recvPacket()** function in velodyneDriver.cpp
 
 ## 0xFF Q&A
