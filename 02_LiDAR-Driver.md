@@ -27,15 +27,18 @@ Here, you just need to know that CMake is an auto tool to generate make file.
 ```shell
 mkdir build
 cd build
-cmake ..
+cmake -DCMAKE_INSTALL_PREFIX=`pwd`/../ ..
 make
+make install
 ```
 
 ## 0x02 How to do the simulation?
-+ Run your project, located at `./build/bin/VELO_32`
++ Run your project, located at `./bin/Velodyne_viewer`
 ```shell
 cd ${your_project_directory}
-./build/bin/VELO_32
+cd bin
+sudo chmod u+x run.sh
+./run.sh
 ```
 + Replay the pcap dataset with the python script, located at `./pcap`
 > For more dataset: [百度云盘](http://pan.baidu.com/s/1eR6qcX8)`/Lab02-LiDAR Driver/pcap`
@@ -45,7 +48,7 @@ cd ${your_project_directory}
 ```
 ```shell
 cd ./pcap
-python ./replay_pcap.py Vel_32_20161010175610.pcap
+python replay_pcap.py Vel_32_WRC_cone.pcap
 ```
 
 ## 0xFF Q&A
