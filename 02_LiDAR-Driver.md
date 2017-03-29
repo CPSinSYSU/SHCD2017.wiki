@@ -77,6 +77,7 @@ If you modify the code above correctly, you can see some _circle_ and two _objec
 ![right](http://i1.piimg.com/1949/42a82b6b4a7274b5.png)
 
 ## 0xFF Q&A
++ codes can be found at [here](https://github.com/CPSinSYSU/SHCD2017/tree/prj1lidar), A.K.A **branch/prj1lidar**
 + [cmake aborts with an error message stating it cannot find GLUT_Xi_LIBRARY and GLUT_Xmu_LIBRARY](https://github.com/victorprad/InfiniTAM/issues/8)
     + Run the following command to install a needed dependency.
     ```shell
