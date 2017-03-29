@@ -69,6 +69,13 @@ There is a project `Velodyne_viewer_CMake` with some codes in `velodyneDriver.cp
 ```
 + Implement the **recvPacket()** function in velodyneDriver.cpp
 
+## 0x04 Results
+If you build the program successfully without modification, you can see a point in the middle while you're replaying the `.pcap` file.
+![success](http://i1.piimg.com/1949/19d7f3271707cf8c.png)
+
+If you modify the code above correctly, you can see some _circle_ and two _objects_ are moving to left-down.
+![right](http://i1.piimg.com/1949/42a82b6b4a7274b5.png)
+
 ## 0xFF Q&A
 + [cmake aborts with an error message stating it cannot find GLUT_Xi_LIBRARY and GLUT_Xmu_LIBRARY](https://github.com/victorprad/InfiniTAM/issues/8)
     + Run the following command to install a needed dependency.
