@@ -51,7 +51,7 @@ cd ./pcap
 python replay_pcap.py Vel_32_WRC_cone.pcap
 ```
 
-## 0x03 Tast
+## 0x03 Task
 + Implement the **recvPacket()** function in velodyneDriver.cpp
 
 ## 0xFF Q&A
