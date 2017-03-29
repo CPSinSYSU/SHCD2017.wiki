@@ -51,6 +51,9 @@ cd ./pcap
 python replay_pcap.py Vel_32_WRC_cone.pcap
 ```
 
+## 0x03 Tast
++ Implement the **recvPacket()** function in velodyneDriver.cpp
+
 ## 0xFF Q&A
 + [cmake aborts with an error message stating it cannot find GLUT_Xi_LIBRARY and GLUT_Xmu_LIBRARY](https://github.com/victorprad/InfiniTAM/issues/8)
     + Run the following command to install a needed dependency.
