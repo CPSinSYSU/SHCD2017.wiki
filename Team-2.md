@@ -5,3 +5,5 @@ Haipeng zhong | 14353423
 Zimin Jiao    | 14353120
 Yixuan Luo    | 14353227
 Xiushun Lu    | 14353222
+Shenduo Zhou  | 14353438
+Junyv Zhou    | 14353430
