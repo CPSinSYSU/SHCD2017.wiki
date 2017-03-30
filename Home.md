@@ -9,7 +9,7 @@ Welcome to the SHCD2017 wiki!
 |Vincent|vincent.cheung.mcer@gmail.com|https://github.com/VincentCheungM
 |Rihui-Song|song_rihui@qq.com|https://github.com/RH-Song
 |Goshin|githubjohn@gmail.com|https://github.com/Goshin
-|HuangYuhong|---|https://github.com/huangyh43
+|HuangYuhong|op114op114@163.com|https://github.com/huangyh43
 
 ### How to do as group leader?
 + Add a new wiki custom sidebar, name it as your group name.
