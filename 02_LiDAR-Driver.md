@@ -23,11 +23,15 @@ Here, you just need to know that CMake is an auto tool to generate make file.
 # get in the build file
 # cmake the list '../CMakeLists.txt'
 # make by using the file produced by cmake
+# it seems that
+# cmake -DCMAKE_INSTALL_PREFIX=`pwd`/../ ..
+# has some error, try 
+# cmake ..
 ```
 ```shell
 mkdir build
 cd build
-cmake -DCMAKE_INSTALL_PREFIX=`pwd`/../ ..
+cmake ..
 make
 make install
 ```
