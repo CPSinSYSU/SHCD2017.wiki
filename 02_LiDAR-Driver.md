@@ -36,6 +36,7 @@ cmake -DCMAKE_INSTALL_PREFIX=`pwd`/../ ..
 make
 make install
 ```
++ Go here: [error on cmake parameter #5](https://github.com/CPSinSYSU/SHCD2017/issues/5) if any trouble
 
 ## 0x02 How to do the simulation?
 + Run your project, located at `./bin/Velodyne_viewer`
