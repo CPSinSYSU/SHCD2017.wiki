@@ -13,6 +13,12 @@ sudo apt­-get install libgl1­-mesa­-dev
 sudo apt­-get install libglu1­-mesa­-dev
 sudo apt­-get install freeglut3­-dev
 ```
+
++ glib
+```shell
+sudo apt-get install libglib2.0-dev
+```
+
 `P.S. if you have problem on apt, like the download speed is low, try change the apt source.lists. You can search for 'Ubuntu 16.04换中科大源' or 'Ubuntu 14.04换中科大源'. It depends on your OS version.`
 
 ## 0x01 How to build the project using **CMake**?
