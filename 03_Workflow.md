@@ -10,9 +10,9 @@ Simply click the upper right `fork` button, then you can see your mirror repo in
 
 For more detailed information, refer to [Fork A Repo - User Documentation - GitHub Help](https://help.github.com/articles/fork-a-repo/).
 
-## 2. Commit your Works
+## 2. Commit Your Works
 
-### 2.1 Clone your Fork
+### 2.1 Clone Your Fork
 
 ```bash
 # In your workspace, clone your fork repo.
@@ -21,7 +21,7 @@ $ git clone https://github.com/YourUsername/SHCD2017.git
 
 For more detailed information, refer to [Cloning a repository - User Documentation - GitHub Help](https://help.github.com/articles/cloning-a-repository/).
 
-### 2.2 Work on your Branch
+### 2.2 Work on Your Branch
 
 ```bash
 # Check out your branch representing for your group.
