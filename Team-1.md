@@ -1,3 +1,5 @@
+Contact e-mail: zhangshy28@mail2.sysu.edu.cn
+
 NAME          |ID
 --------------|-------
 Shiyuan Zhang(Leader)|14353399
