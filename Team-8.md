@@ -1,3 +1,5 @@
+Contact e-mail: 1322439358@qq.com
+
 | Name | Student ID |
 | :-------------- | :------------ |
 | GuoJiaxin | 14353073 |
