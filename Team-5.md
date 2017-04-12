@@ -1,5 +1,4 @@
-+ Contact e-mail: 843074376@qq.com
-+ Members List
+Contact e-mail: 843074376@qq.com
 
 | Name | Student ID |
 | :-------------- | :------------ |
