@@ -1,11 +1,11 @@
 Contact e-mail: 3073260171@qq.com
 
-NAME          |ID
---------------|-------
-Haichao Yang  | 14353352
-Haipeng zhong | 14353423
-Zimin Jiao    | 14353120
-Yixuan Luo    | 14353227
-Xiushun Lu    | 14353222
-Shenduo Zhou  | 14353438
-Junyv Zhou    | 14353430
+NAME          |       |ID
+--------------|-------|----------
+Haichao Yang  | 杨海超 | 14353352
+Haipeng zhong | 钟海鹏 | 14353423
+Zimin Jiao    | 焦子鸣 | 14353120
+Yixuan Luo    | 罗逸轩 | 14353227
+Xiushun Lu    | 陆秀顺 | 14353222
+Shenduo Zhou  | 邹审度 | 14353438
+Junyv Zhou    | 周俊宇 | 14353430
