@@ -10,3 +10,14 @@ Contact e-mail: 18288208727@163.com
 |luobu danzen|14353049|
 |zhiguang ye|14353366|
 |weipo zen|14353381|
+
+# Lidar Driver
+## Work Flow
+### Environment configuration
+need GLUT,openGl,GLIB
+### Cmake
+install Velodyne_viewer
+### Run
+run ./bin/Velodyne_viewer and run ./pcap/replay_pcap.py
+### result
+
