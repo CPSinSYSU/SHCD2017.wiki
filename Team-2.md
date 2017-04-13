@@ -13,7 +13,7 @@ Junyv Zhou    | 周俊宇 | 14353430
 
 ## Report For LiDAR Driver
 1. According to the experimental document configuration the environment.
-2.Modify experimental code.
-3.Code simulation.
-4.Simulation results are shown below:
+2. Modify experimental code.
+3. Code simulation.
+4. Simulation results are shown below:
 ![lab1 result.jpg](https://raw.githubusercontent.com/Daniel19950520/shcd_pics/master/lab1%20result.jpg)
