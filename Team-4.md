@@ -1,4 +1,4 @@
-Contact e-mail: 2044299943@qq.com
+Contact e-mail: 908583676@qq.com
 
 NAME          |ID
 --------------|-------
@@ -15,7 +15,9 @@ Shanshan Xiao |14353332
 ## Report on LiDAR Driver
 
 ### how to understand and edit codes?
-
+Assign data taken from packets to sin values and cos values of angle OMIGA and THETA. OMIGA is intersection angle between X-Y plane and firing radial. THETA is intersection angle between projection in X-Y plane of radial and X axis. CTHETA is THETA that is reclaimed.
+Therefore, we can transfer angles and distances to x,y,z values of the position that radial reflect from. Moreover, offsets of x,y,z values should be considered during transition.
+Finally, intensity should be assigned as well.
 ### Issue that we met with and How to deal with it
 * According to the steps wiki offers，it caused an error like <mark> `set socket thread sched ERROR,status=22` </mark>
   * Solution: We should extract the source file in the environment of Ubuntu rather than Windows'.
