@@ -10,7 +10,7 @@
 | Xinming Huang | 14353103 |
 | Shutong Li | 14353145 |
 ## Report on LiDAR Driver  
-### run file "run.sh", repeat “Go to the folder “pcap” and run the python script with the result” and Get the result graph  
+### Run file "run.sh", Repeat “Go to the folder “pcap” and Run the python script with the result” and Get the result graph  
 ![](http://a2.qpic.cn/psb?/V10xhQuy3m7suY/6H*fg1g3jpxCSN5653yFKLA6uKIqzyJrUW4TS*bKvkI!/b/dGkBAAAAAAAA&ek=1&kp=1&pt=0&bo=IANzAgAAAAADF2A!&tm=1492156800&sce=60-1-1&rf=viewer_4)  
 ### Problem
 <code>$  sudo chmod u+x run.sh </code>  
