@@ -20,6 +20,11 @@ Junyv Zhou    | 周俊宇 | 14353430
 
 ## Measurement scheme on LiDAR(VLP16/HDL-32E)’s longest distance
 
-**For the parameters given by LiDAR, such as longest detectable distance, maximum detectable height and minimum accuracy, we need to re-perform the precise measurement in order to obtain the accurate parameters of the lidar. This will ensure the accuracy of results after the experiment. This time we will design a Lidar on the accuracy of some of the parameters of the program:**
+### Introduction
+For the parameters given by LiDAR, such as longest detectable distance, maximum detectable height and minimum accuracy, we need to re-perform the precise measurement in order to obtain the accurate parameters of the lidar. This will ensure the accuracy of results after the experiment. This time we will design a Lidar on the accuracy of some of the parameters of the program.
 
+### Idea
 Calculate elevation accuracy: LiDAR data is discrete data points. When scanning the external environment, select multiple feature points on a flat road and measure the elevation of the feature points as a known elevation point. Finally, compared with the experimental point elevation of the LiDAR elevation data interpolation, the elevation accuracy of the LiDAR data is recorded after the calibration.
+
+### Reference
+[1] Su Chunyan.Research on the Method of Multi-parameter System Error Calibration of Airborne LIDAR[D].Chang'an University,Xi'an,China.2015.
