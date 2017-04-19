@@ -2,14 +2,14 @@ Contact e-mail: 1322439358@qq.com
 
 | Name | Student ID |
 | :-------------- | :------------ |
-| GuoJiaxin | 14353073 |
-| ZhouYuanting | 14353434 |
-| SunYinqing | 14353274 |
-| HuangJiewei | 14353097 |
-| ZhangYiran | 14353405 |
-| ZhangXu | 14353403 |
-| LiZhongxu | 14353160 |
-| WanZhongsu | 14353287 |
+| GuoJiaxin（郭嘉欣） | 14353073 |
+| ZhouYuanting（周元婷） | 14353434 |
+| SunYinqing（孙饮清） | 14353274 |
+| HuangJiewei（黄劼为） | 14353097 |
+| ZhangYiran（张怡然） | 14353405 |
+| ZhangXu（张栩） | 14353403 |
+| LiZhongxu(teamleader李仲诩) | 14353160 |
+| WanZhongsu（万忠苏） | 14353287 |
 
 ## Report on LiDAR Driver
 1. We fellow the steps on the wiki and finish the cmake of the given project.
