@@ -12,7 +12,7 @@
 |Yunke Wu|14353320|
 |Jiakun Liang|14353163|
 
-#Measurement scheme on LiDAR(VLP16/HDL-32E)’s longest distance
+# Measurement scheme on LiDAR(VLP16/HDL-32E)’s longest distance
 >Team3
 ##雷达相关参数  
 - Dual Returns 
