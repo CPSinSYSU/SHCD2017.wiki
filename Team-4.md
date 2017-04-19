@@ -44,3 +44,21 @@ Finally, intensity should be assigned as well.
 
 * The Result of Lab2
   ![result](http://onxdlp2lu.bkt.clouddn.com/sdcs/jpgWeChat%20Image_20170413135744.png)
+
+## Measurement scheme on LiDAR(VLP16/HDL-32E)’s longest distance
+Resolution of radar is a significant property which presents how accuracy the radar can be in horizontal plane. Its specific performance is shown in the exemplification below. The angle a is the intersection angle between two rays can be perceived by radar exactly.
+![1](http://onxdlp2lu.bkt.clouddn.com/%E8%BD%AF%E7%A1%AC%E4%BB%B6.png)
+
+So, how we test the resolution in a simply way?<br>
+Well, my team excogitated a scheme to figure out this problem. What we need is an arc-shaped hindrance in an extensive place, as the figure shows.
+![2](http://onxdlp2lu.bkt.clouddn.com/%E8%BD%AF%E7%A1%AC%E4%BB%B62.png)
+
+The specific plan is:<br>
+Step 1: Records the number N of rays firing on the hindrance. The number is to be counted according to the short distance firing back because our testing is in an extensive place.
+<br>
+Step 2: Calculates the average arc length:
+<center><p>l=L/N</p></center><br>
+Step 3: Calculates the angle a ：
+a = 180*l/(π*R)
+<br>
+Put another way，a shows the accuracy of radar which is all named resolution. Their values are inverse.
