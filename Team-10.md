@@ -2,9 +2,9 @@ Contact e-mail: 786745955@qq.com
 
 |Name            |StudentID     |
 | -----------    |:------------:|
-|Desheng Cai 蔡得胜(Leader)    |14353006     |
+|Desheng Cai 蔡德胜(Leader)    |14353006     |
 |Yuxiang Cai 蔡宇祥     |14353014     |
-|Youfu Zeng 曾有福     |12353252      |
+|Youfu Zeng 曾秋福     |12353252      |
 |jinpeng Wu 吴进鹏     |14353316     |
 |Bing Li 李兵     |14353133      |
 
