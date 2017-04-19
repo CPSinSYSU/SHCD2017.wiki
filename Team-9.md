@@ -41,7 +41,7 @@ the point cloud shown with data packet
 ## Measurement scheme on LiDAR(VLP16/HDL-32E)’s longest distance
 ### 1.Principle of Velodyne's Distance Measurement---Time of Flight
 　　Firstly, we have to cover the crucial principle of a Velodyne about how it works to measure the distance of objects. Velodyne uses its light transmitter, which sends out short pulse of a laser beam in one direction.    
-　　![image](http://upload-images.jianshu.io/upload_images/5564313-83cfb178eaaa0465.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)  ![image](http://upload-images.jianshu.io/upload_images/5564313-a7a2b397425de920.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)     
+　　![image](http://upload-images.jianshu.io/upload_images/5564313-a7a2b397425de920.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)  ![image](http://upload-images.jianshu.io/upload_images/5564313-79d843424e746fd6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)     
 　The time of the laser shot and its direction are registered. The light wave travels through space until it hits some obstacles from which it reflects back. Considering the beam that heads back the same trajectory, just the opposite way, it finally reaches the LidDAR's light sensor, which registers the acquisition time and the power carried by the light wave. The power represents the intensity of the light received, with which we can figure out the material of obstacles.    
 　　The time between one shot and the receive is used to calculate the distance, which from my understanding is shown as following:    
 　　　　　　　　　![image](http://upload-images.jianshu.io/upload_images/5564313-d0e644d29cdebaed.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)     
