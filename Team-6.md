@@ -32,7 +32,7 @@ The unit provides:
 Radar can be placed in areas where high moderate (allowing in vertical movement).There is a certain distance from the Angle of the measurable vertical Angle for radar is given for + 10.67 ~ -30.67(41.3° vertical FOV).  
 Avoid that other Angle measuring distance is different from 0 degrees,we measure all the Angle.  
 ### Step1:  
-Measurement using a small board to ensure that the vertical we send small wooden wearing empty a line, the other end of it pin by radar.
+Measurement using a small board to ensure that the vertical we send small wooden wearing empty a line, the other end of it pin by radar.  
 ![](http://a3.qpic.cn/psb?/V10xhQuy3m7suY/Ho6HrRsosWhcmcEc5VNRntDst3YD*3QLqoRfIhdrWKg!/b/dGoBAAAAAAAA&bo=awFNAQAAAAARBxY!&rf=viewer_4)
 ### Step2:
 We open the radar after holding a small board back slowly until data acquisition cannot detect small boards. Small board line with small planks always stay vertical Then we can return to furthest distance which can catch the small board.
