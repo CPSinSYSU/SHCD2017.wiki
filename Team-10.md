@@ -4,7 +4,7 @@ Contact e-mail: 786745955@qq.com
 | -----------    |:------------:|
 |Desheng Cai 蔡德胜(Leader)    |14353006     |
 |Yuxiang Cai 蔡宇祥     |14353014     |
-|Youfu Zeng 曾秋福     |12353252      |
+|Qiufu Zeng 曾秋福     |12353252      |
 |jinpeng Wu 吴进鹏     |14353316     |
 |Bing Li 李兵     |14353133      |
 
