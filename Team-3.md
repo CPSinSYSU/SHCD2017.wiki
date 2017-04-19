@@ -14,7 +14,7 @@
 
 # Measurement scheme on LiDAR(VLP16/HDL-32E)’s longest distance
 >Team3
-##雷达相关参数  
+## 雷达相关参数  
 - Dual Returns 
 - ± 2 cm accuracy
 - 1kg (plus 0.3kg for cabeling)
@@ -26,7 +26,7 @@
 - Low Power Consumption
 - Rugged Design
 
-##视场角  
+## 视场角  
 
 ![](http://i1.piimg.com/567571/9d921603eb5cd632.png)    
   Fig.1   
@@ -36,7 +36,7 @@
 
 角度theta即为视场角（Field of View），它反映了雷达的激光束所能涵盖的最大角度范围。
 
-##测量方案
+## 测量方案
 由Fig.1中可以看到，假设此刻雷达距离物体的距离为其最大距离，记为dmax，激光束与物体的交点分别为A,B.  
 
 从设备参数我们可以知道，雷达的垂直视场角为+10° to -30° ，根据Fig.2极坐标到直角坐标的转换可以算出此刻A点的直角坐标值，此时的R即为已知的dmax；  
