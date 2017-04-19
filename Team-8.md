@@ -18,18 +18,15 @@ Contact e-mail: 1322439358@qq.com
 ![result.jpg](https://github.com/14353160lzx/src/blob/master/result.png)
 
 ## Measurement scheme on LiDAR(VLP16/HDL-32E)’s longest distance
-1.we are going to verify the return distance of the lidar first:
-
+1.we are going to verify the return distance of the lidar first
 1)We just put the lidar on something the simulate that it is on the car, then we put a blank on various direction of the lidar at a certain distance.
 2)We compare the actual distance and the return distance of the lidar to for scheming. Change the distance for another      test.
 3)Therefore, we get different deviation on positions around the lidar which would help us for data revise.
 4)Finally, we find the longest distance for lidar precise detection to verify the lidar's effitive distance.
-2.The measure of lidar's return height is similar to the above:
-
+2.The measure of lidar's return height is similar to the above
 1)We just put the lidar on something the simulate that it is on the car.
 2)We put the blank on different altitude this time and repeat collect the data on differert direction.
-3.As for the size of the block:
-
+3.As for the size of the block
 1)We fix the feature of distance on step 1 first
 2)With the angle of rotations and the distance dected, we can compute the scale of the object.
 3)To insure there aren't others factor, that should be taken into consideration, we compare the result with actual data for farther verification.
