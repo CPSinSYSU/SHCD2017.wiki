@@ -26,5 +26,9 @@ For the parameters given by LiDAR, such as longest detectable distance, maximum 
 ### Idea
 Calculate elevation accuracy: LiDAR data is discrete data points. When scanning the external environment, select multiple feature points on a flat road and measure the elevation of the feature points as a known elevation point. Finally, compared with the experimental point elevation of the LiDAR elevation data interpolation, the elevation accuracy of the LiDAR data is recorded after the calibration.
 
+Distance: adjust the corresponding height, the horizontal direction according to a certain angle to collect multiple data packets, and then the data package were modeled, the model and the actual measured distance comparison.When the error exceeds a certain range, we get the actual maximum distance accuracy.
+
+Height: adjust the corresponding distance, the vertical direction according to a certain angle to collect multiple data packets, and then the data packet modeling, the model and the actual measurement of the height of the comparison. When the error exceeds a certain range, we get the actual maximum width accuracy.
+
 ### Reference
 [1] Su Chunyan.Research on the Method of Multi-parameter System Error Calibration of Airborne LIDAR[D].Chang'an University,Xi'an,China.2015.
