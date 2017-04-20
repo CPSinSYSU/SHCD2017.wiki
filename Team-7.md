@@ -22,7 +22,24 @@ run ./bin/Velodyne_viewer and run ./pcap/replay_pcap.py
 ![rst](https://raw.githubusercontent.com/chuanhexie/markdownphoto/master/screenshot.png)
 
 ## Measurement scheme on LiDAR(VLP16/HDL-32E)’s longest distance
-将雷达置于空旷地带并水平放置于1M高处
-* 将一块竖直挡板放置同一方向上的不同距离，并利用雷达测距。
-* 将竖直挡板尽量靠近雷达，用卷尺测量雷达与挡板的距离。获得雷达检测到的最大距离进行计算求取上下角度范围。
-* 将挡板固定，测量距离并记录。在挡板上铺布或浇水等改变材质再进行一次测量并记录。对比结果得出结论。
+First of all, we feel that the maximum distance measured can be based on the intensity of the reflected wave to measure, according to the intensity of the reflected wave we will get a different distance. We feel that the longest distance of the lidar can be divided into the worst and the best environment in the case of the measured distance averaged value.
+As one of the characteristics of the laser is a high degree of parallelism, in general, the factor that causes the laser to diverge is mainly the unevenness of the air density, even if it is much higher than the ordinary light, but the fog is different, The scattering effect of the laser is very strong, so it is necessary to affect the propagation distance. So we will be measured in several different environments, the following is that we can achieve the practice:
+1. Fog serious environment
+2. Under heavy rain
+3. No rain and no foggy environment 
+
+The maximum range that can be measured by the laser range finder depends on the shape, size, reflectivity, direction, and air conditions of the target to be measured. The color of the target and the painted color of the surface also have an effect on the range. Color objects with a large reflection area, the vertical object is more likely to be aimed than the horizontal object, the white object is larger than the black object, and the object with the reflective surface perpendicular to the beam direction is deviated from the surface The object is easier to measure. The most influential factor in reflection is reflection coefficient. And after research we find:
+
+    Various materials Surface reflection coefficient:
+    White ceramic about 95%
+    White paper about 75-80%
+    Metal material about 55-60%
+    Black paper about 5%
+    Black rubber about 3-5%
+    Black velvet about 0.5%
+For the accuracy of the experimental results, we chose at least four of them, white paper、Metal material、black paper、black velvet. So we need test 3x4=12 kind of conditions.     
+
+### Specific steps:
+    1.Place the radar in an open area and level it at a height of 10cm.
+    2.Chose 12 kind of conditions, for each condition we use software to calculate the max distance and record them.
+    3.Finally, we use many of max distances calculated and get the average of max distances as a result of longest distance the lader can detect.
