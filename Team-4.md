@@ -46,6 +46,24 @@ Finally, intensity should be assigned as well.
   ![result](http://onxdlp2lu.bkt.clouddn.com/sdcs/jpgWeChat%20Image_20170413135744.png)
 
 ## Measurement scheme on LiDAR(VLP16/HDL-32E)’s longest distance
+### 测量分辨率
+Resolution of radar is a significant property which presents how accuracy the radar can be in horizontal plane. Its specific performance is shown in the exemplification below. The angle a is the intersection angle between two rays can be perceived by radar exactly.
+![1](http://onxdlp2lu.bkt.clouddn.com/%E8%BD%AF%E7%A1%AC%E4%BB%B6.png)
+<br>
+So, how we test the resolution in a simply way?<br>
+Well, my team excogitated a scheme to figure out this problem. What we need is an arc-shaped hindrance in an extensive place, as the figure shows.<br>
+![2](http://onxdlp2lu.bkt.clouddn.com/%E8%BD%AF%E7%A1%AC%E4%BB%B62.png)
+The specific plan is:<br>
+Step 1: Records the number N of rays firing on the hindrance. The number is to be counted according to the short distance firing back because our testing is in an extensive place.
+<br>
+Step 2: Calculates the average arc length:
+<center><p>l=L/N</p></center><br>
+Step 3: Calculates the angle a ：a = 180*l/(π*R)
+<br>
+Put another way，a shows the accuracy of radar which is all named resolution. Their values are inverse.<br>
+
+### 测量距离
+
 Detection range of radar is a significant property which presents how long the radar can detect in space. Due to the energy of rays from radar is not infinitive and the energy is weaker and weaker along the radial, the range that radar can detect is limited.
 Here are some factors I guess may have influence on the range:
 * Medium. The range may be various in the grip of medium outdoor particularly since the weather can change.
@@ -57,7 +75,7 @@ Well, my team excogitated a scheme to figure out this problem. What we need is a
 ![01](http://onxdlp2lu.bkt.clouddn.com/%E8%BD%AF%E7%A1%AC%E4%BB%B6Photo.png)
 Assumption: weather: clear and sunny
 The specific plan is:
-Step 1: Records the farthest Dis1 when the longest distance that can detect the whole plank.
+Step 1: Records the farthest Dis1 when the longest distance that can detect the whole plank.<br>
 Step 2: Move about R-Dis1 to close to line3, which
 <p style="align:center;"><strong>R=((r^2+Dis1^2)^(1/2)</strong></p>
 
