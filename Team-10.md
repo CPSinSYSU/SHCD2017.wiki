@@ -10,7 +10,7 @@ Contact e-mail: 786745955@qq.com
 
 ## Report on LiDAR Driver
 
-1.Build the project
+###1.Build the project
 
 All the issues we need can be found in the package provided by TAs. We downloaded the zip file from Baidu Netdisk and unzip it.Then we follow the steps mentioned on the wiki page to build the runtime environment. After build successfully,we run `run.sh` in the bin file. We get the result:
 
