@@ -10,13 +10,18 @@ Contact e-mail: 786745955@qq.com
 
 ## Report on LiDAR Driver
 
-###1.Build the project
+### 1. Configuration of the environment and preparation of the project
 
-All the issues we need can be found in the package provided by TAs. We downloaded the zip file from Baidu Netdisk and unzip it.Then we follow the steps mentioned on the wiki page to build the runtime environment. After build successfully,we run `run.sh` in the bin file. We get the result:
+All the issues we need can be found in the package provided by TAs. We downloaded the zip file from Baidu Netdisk and unzip it in ubuntu.Then we follow the steps mentioned on the wiki page to build the runtime environment. Undoubtedly,we were faced with some problems,such us:
+**
+1. Some apt cannot be updated.
+2. There's no response when we run the python script to replay the pcap.
+**
+After build successfully,we run `run.sh` in the bin file. We get the result:
 
 ![](https://thumbnail0.baidupcs.com/thumbnail/a2b83c857cea9d8268910dae7cbe1de1?fid=2520034666-250528-837867607004519&time=1492614000&rt=sh&sign=FDTAER-DCb740ccc5511e5e8fedcff06b081203-lLLcWkFfTlwD26HHidaJ4P4X128%3D&expires=8h&chkv=0&chkbd=0&chkpc=&dp-logid=2527641732251852651&dp-callid=0&size=c710_u400&quality=100)
 
-2. Implement of recvPacket()
+### 2. Implement of recvPacket()
 
 After building the environment, we would implement the recvPacket(). The main purpose of this function is to restore the LiDAR data from polar coordinates to Three-dimensional coordinates. The relation between them is showing below:
 
