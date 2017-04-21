@@ -12,7 +12,7 @@ Contact e-mail: 786745955@qq.com
 
 ### 1. Configuration of the environment and preparation of the project
 
-  All the issues we need can be found in the package provided by TAs. We downloaded the zip file from Baidu Netdisk and unzip it in ubuntu.Then we follow the steps mentioned on the wiki page to build the runtime environment. <br/>Undoubtedly,we were faced with some problems,such us:
+&ensp All the issues we need can be found in the package provided by TAs. We downloaded the zip file from Baidu Netdisk and unzip it in ubuntu.Then we follow the steps mentioned on the wiki page to build the runtime environment. <br/>Undoubtedly,we were faced with some problems,such us:
 <br/>**1. Some apt cannot be updated.**
 <br/>**2. There's no response when we run the python script to replay the pcap.**
 <br/>Fortunately, we found the solutions from the wiki:
