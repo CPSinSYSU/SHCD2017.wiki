@@ -12,7 +12,16 @@
 |Yunke Wu|14353320|
 |Jiakun Liang|14353163|
 
-# Measurement scheme on LiDAR(VLP16/HDL-32E)’s longest distance
+### LAB 02 LiDAR Driver
+## comprehensive of the code
+First,we found that the code we need to finish is in the second loop,so what we should do is to translate the index in polar coordinates to that in rectangular coordinates.As we have calculated the equation in class,we only need to find out how to get the data such as distance and angle.Since that the TAs has provided us with some reminders,we use the arrays in PPT,and finish our job.
+## The result
+![Markdown](http://i4.buimg.com/592097/08db387f03021a8c.png)
+## The problem we occured
+we have some problems in configuration before writing.Some profiles is not in the right folder and Caused some trouble.However,the instruction is very clear,so it didn't cost us too much time.The biggest problem is how to Ger the data,and the meaning of XY's offset.We discussed a long time and resolve it. 
+
+
+### Measurement scheme on LiDAR(VLP16/HDL-32E)’s longest distance
 >Team3
 ## 雷达相关参数  
 - Dual Returns 
