@@ -16,5 +16,14 @@ After you can see the LiDAR data on you viewer, run ```./run_pcap.sh```. And the
 --------------------
 Finally, use the replay_pcap.py to replay the pcap file to make sure that you got the right pcap file.
 
-Q&A
-----
+0x04 Q&A
+--------
+When you run into an error: cann't find libpcap.so.0.8.
+It can be solved with the following steps:
+```
+sudo dpkg --add-architecture i386
+sudo apt-get update
+sudo apt-get install gcc-multilib g++-multilib
+sudo apt-get install libpcap0.8-dev:i386
+sudo apt-get install lib32stdc++6
+```
