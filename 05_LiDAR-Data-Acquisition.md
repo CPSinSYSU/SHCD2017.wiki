@@ -8,7 +8,8 @@ Before starting to capture the LiDAR data, you'd better run the velodyne viewer 
 
 0x02 run velodyne pcap
 ----------------------
-Download the files.
+Download the [files](https://github.com/CPSinSYSU/SHCD2017/releases/tag/1).
+
 After you can see the LiDAR data on you viewer, run ```./run_pcap.sh```. And then select your ethernet interface.
 
 0x03 replay the pcap
