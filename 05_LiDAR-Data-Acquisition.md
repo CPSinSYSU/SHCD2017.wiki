@@ -1,6 +1,7 @@
 0x00 Set ip address
 -------------------
 LiDAR transmits data to the laptop through Ethernet. You should set the ip address of you laptop in the same segment with the LiDAR. According to the manual, the ip of our velodyne HDL-32E LiDAR is 192.168.1.201. So, for example, you can set the ip as the following image.
+![setip](https://raw.githubusercontent.com/RH-Song/Images/master/setip.png)
 
 0x01 run velodyne viewer
 ------------------------
