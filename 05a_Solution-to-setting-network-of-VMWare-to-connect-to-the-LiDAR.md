@@ -29,7 +29,7 @@ In this experiment,we are going to establish a connection between LiDAR and the 
 #### 3.Configure IP address of the Virtual machine
 We just need to set it in the same network segment with the LiDAR.<p>
 ![pic6](https://github.com/Daniel19950520/SHCD2017_Team2/blob/master/05a_pics/pic6.png)<p>
-### 4.Ping the LiDAR
+#### 4.Ping the LiDAR
 Cause we write the article in the dormitory,we don't have the picture to show the result.You know how to do it.
 ## Hint
 My English is poor...If you have any problems or incomprehension,you can contact to us.
