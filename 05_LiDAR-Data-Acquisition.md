@@ -19,7 +19,7 @@ Finally, use the replay_pcap.py to replay the pcap file to make sure that you go
 
 0x04 Q&A
 --------
-When you run into an error: cann't find libpcap.so.0.8.
+When you run into an error: **cann't find libpcap.so.0.8** or **unable to execute ./Velodyne_pcap: No such file or directory**
 It can be solved with the following steps:
 ```
 sudo dpkg --add-architecture i386
