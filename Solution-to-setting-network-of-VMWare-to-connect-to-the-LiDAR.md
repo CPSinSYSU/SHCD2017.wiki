@@ -1,0 +1,24 @@
+**Author:Team 2**<br>
+(If we are not allowed to add a new wiki to write this article here,please edit it properly,thanks.)
+## Scope of application of this article
+This article is written for those who use VMWare to run Ubuntu.
+The version of our Ubuntu is 14.04.
+
+## Overview of VMWare virtual network
+When we install VMware Workstation in the host, there will be 3 pieces of virtual network card VMnet0, VMnet1, and VMnet8 installed respectively by default.Among them the VMnet0's network property is "physical network card" and the VMnet1 network with the VMnet8's properties is "virtual card".By default, the VMnet1 is defined as "host only",the VMnet8 is defined as "NAT network",and,at the same time,the host physical adapter or VMnet0 is defined as a "bridge network".
+
+## Three kinds of networking mode
+Details can be read at [深入理解VMware虚拟网络](http://wangchunhai.blog.51cto.com/225186/381225/).
+### 1.birdge(VMnet0)
+The virtual machine and the physical machine have the same status, equaling to an independent physical machine.So if the virtual machine wants to connect to the Internet,it requires the real network to have extra IPs.
+### 2.host-only(VMnet1)
+It is similar to the NAT mode but there is no physical machine NAT service,which means there would be no gateway.So the virtual machine is in an isolated environment and is not able to connect to the real network.
+### 3.NAT(VMnet8)
+The virtual machine shares the host's network by using the physical machine's NAT service.At this point the NAT Service in VMware workstation NAT of physical host must be opened.The host's VMnet8 and virtual machine must be on the same network segment.External computer cannot access to the virtual machine, but we can expose the virtual machine to physical network by setting the forwarding port.
+
+## How to finish this experiment
+In this experiment,we are going to establish a connection between LiDAR and the Machine so that they can communicate.So we should use the **bridge** mode.
+
+
+
+
