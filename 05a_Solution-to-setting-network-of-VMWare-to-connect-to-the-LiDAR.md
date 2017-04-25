@@ -20,6 +20,17 @@ The virtual machine shares the host's network by using the physical machine's NA
 In this experiment,we are going to establish a connection between LiDAR and the Machine so that they can communicate.So we should use the **bridge** mode.
 ### 1.Configure the VMnet0,and bridge it to the wired network card:
 "编辑 -> 虚拟网络编辑器 -> 更改设置 –> 将vmnet0的VMnet信息设为**桥接模式**，桥接到的网卡选**有线网卡** -> 确定"
+3幅图
+
+因为之前将vmnet0误删了所以我这里用的是vmnet1，现在看到的vmnet0是后来新建的。
+### 2.Connect the virtual machine to vmnet0 virtual network
+"虚拟机 -> 设置 -> 硬件 -> 网络适配器 -> 将网络连接设为**自定义** -> 选择刚才设为bridge模式的虚拟网卡vmnet0（我的是vmnet1） -> 确定"
+
+### 3.Configure IP address of the Virtual machine
+We just need to set it in the same network segment with the LiDAR.
+
+
+
 
 
 
