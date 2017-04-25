@@ -32,4 +32,4 @@ We just need to set it in the same network segment with the LiDAR.<p>
 #### 4.Ping the LiDAR
 Cause we write the article in the dormitory,we don't have the picture to show the result.You know how to do it.
 ## Hint
-My English is poor...If you have any problems or incomprehension,you can contact to us.
+My English is poor...If you have any problems or incomprehension,you can contact to us.Thanks for TAs.
