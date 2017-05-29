@@ -45,3 +45,47 @@ then we can convert the LiDAR data to Three-dimensional coordinates.
 ![](http://a2.qpic.cn/psb?/V13tkfaJ4efPrA/ZFsD55*OzeT*1HrmUc7hrDJBCD5g.xdPMAgSYRbiikQ!/b/dIQBAAAAAAAA&bo=3AK2AQAAAAADB0s!&rf=viewer_4)
 
 ![](http://a3.qpic.cn/psb?/V13tkfaJ4efPrA/porwWPwmpZcZor*QD*E0c6DiqKs9*fdsOD6ahlH3QRQ!/b/dB8BAAAAAAAA&bo=IAN0AgAAAAADAHA!&rf=viewer_4)
+
+# Result Analysis of Lidar Measurement
+
+our measurement of the longest distance of the Lidar can be divided into several steps:
+
+1. Place the box near to the Lidar, and find the box in the received data.
+2. Push the  box away from the Lidar until the box disappear in the received data
+3. Push the box forward then the box will appear in the receied data.
+4. Repeat step 2 and step 3 for several time to get  the point where box finally disappear.
+5. measure the distance between the Lidar and the box.
+
+By doing this, we will get the longest effective distance.
+
+#### Measurement Process:
+
+before the test, the box was marked by a white square in fig1.
+
+![](http://a3.qpic.cn/psb?/V11wIoXg0U0Il1/IXUywEN.sMUM*WSuvTcTGG5XhTvD4C83keUqb7NVUdI!/b/dBkBAAAAAAAA&bo=XwSAAgAAAAADB*s!&rf=viewer_4)
+
+Then we push the box away from the Lidar and we trace the box in the received data. It is showing in fig2 and fig3.
+
+![](http://a3.qpic.cn/psb?/V11wIoXg0U0Il1/hwCkk0JaxuS2cHtA6CAHqcrcwv06cfl5pIcW2ZT8y1I!/b/dBkBAAAAAAAA&bo=XwSAAgAAAAADB*s!&rf=viewer_4)
+
+![](http://a2.qpic.cn/psb?/V11wIoXg0U0Il1/53D*SGJs9AiJ8JIrtdS0wVsZgPyrlUtNYdmf.x*3Oa8!/b/dBgBAAAAAAAA&bo=XwSAAgAAAAADAPw!&rf=viewer_4)
+
+Finally we could find the point where the box will disappear. It is showing in fig4.
+
+![](http://a3.qpic.cn/psb?/V11wIoXg0U0Il1/oFjOD85farqqJiraYovSi8ThXMp0wcgsMEeoSIzPgqs!/b/dB8BAAAAAAAA&bo=XwSAAgAAAAADB*s!&rf=viewer_4)
+
+After confirming the point,we measure the distance between the Lidar and the box. But during the measurement, our tape was long enough to measure the distance. And we find that the box is near the midcourt line. So we measure the  distance between the midcourt line and the box (noted by D-bm). The sum of this distance and midcourt distance(noted by D-m) is the longest diatance of Lidar.
+
+
+| D-bm(m)       | D-m(m)        | sum(m)|
+| ------------- |:-------------:| -----:|
+| 18.7          | 52            | 70.7  |
+
+#### Measurement Error
+
+Our measurement may cause some error in the final distance. Since we get the final distance from the sum of the D-bm and D-m. If the box is not on  the dead ahead position, the final distance will less than the real diatance. Also the data trace process has some delay, the point that the box disappeared may be far away from the real disappeared point.
+
+
+
+
+ 
