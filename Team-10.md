@@ -46,37 +46,18 @@ then we can convert the LiDAR data to Three-dimensional coordinates.
 
 ![](http://a3.qpic.cn/psb?/V13tkfaJ4efPrA/porwWPwmpZcZor*QD*E0c6DiqKs9*fdsOD6ahlH3QRQ!/b/dB8BAAAAAAAA&bo=IAN0AgAAAAADAHA!&rf=viewer_4)
 
-#Measurement scheme on LiDAR(HDL-32E)’s distance
+# Result Analysis of Lidar Measurement
 
-###Key features of HDL-32E
-1. 32 Channels
-2. 700,000 Points per Second
-3. 70m Range
-4. ±2 cm accurary
-5. A 360° horizontal field of view
-6. A 41.3° vertical field of view(+10.67°~-30.67°)
-
-###Our measurement of distance
 our measurement of the longest distance of the Lidar can be divided into several steps:
 
-1. Placing the box near to the Lidar, and find the box in the received data.
-2. Pushing the  box away from the Lidar until the box disappears in the received data
-3. Pushing the box forward until it reappears in the received data.
-4. Repeating step 2 and step 3 for several times to get  the point where box finally disappears.
-5. measuring the actual distance between the Lidar and the box.
+1. Place the box near to the Lidar, and find the box in the received data.
+2. Push the  box away from the Lidar until the box disappear in the received data
+3. Push the box forward then the box will appear in the receied data.
+4. Repeat step 2 and step 3 for several time to get  the point where box finally disappear.
+5. measure the distance between the Lidar and the box.
 
-By doing this, we will get the longest effective distance. Repeating the measurement can reduce the error.
+By doing this, we will get the longest effective distance.
 
-###Our measurement of height
-Our measurement of the maximal measuring height  of the Lidar can be ddivided into serveral steps
-
-1. We have got the data of return distance at the former measurement. According to the figure and the parameters we have known(including angle and maximal distance), we can calculate a theoretical value of the maximal measuring height.
-![](http://a3.qpic.cn/psb?/V13tkfaJ4efPrA/wpotFRXGH9WeEUXFg16l9E.XSHqD3Luc4xHDhQcbS6w!/b/dBkBAAAAAAAA&bo=WwH.AAAAAAADB4Y!&rf=viewer_4)
-2. If the angle is negative, the detection of the Lidar is always blocked by the ground. So we only detect the height when the angle is positive. The lowest height can be estimated using the highest height.
-3. We can choose a high building as a target and move the Lidar front and back to find the largest value of the Lidar's vertical parameters.
-4. Compare the largest value with the theoretical value. If there is a clear error, repeat the measurement
-
-# Result Analysis of Lidar Measurement
 #### Measurement Process:
 
 before the test, the box was marked by a white square in fig1.
@@ -107,4 +88,5 @@ Our measurement may cause some error in the final distance. Since we get the fin
 
 
 
- 
+  
+
