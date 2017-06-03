@@ -46,17 +46,7 @@ then we can convert the LiDAR data to Three-dimensional coordinates.
 
 ![](http://a3.qpic.cn/psb?/V13tkfaJ4efPrA/porwWPwmpZcZor*QD*E0c6DiqKs9*fdsOD6ahlH3QRQ!/b/dB8BAAAAAAAA&bo=IAN0AgAAAAADAHA!&rf=viewer_4)
 
-# Result Analysis of Lidar Measurement
-
-our measurement of the longest distance of the Lidar can be divided into several steps:
-
-1. Place the box near to the Lidar, and find the box in the received data.
-2. Push the  box away from the Lidar until the box disappear in the received data
-3. Push the box forward then the box will appear in the receied data.
-4. Repeat step 2 and step 3 for several time to get  the point where box finally disappear.
-5. measure the distance between the Lidar and the box.
-
-By doing this, we will get the longest effective distance.
+## Result Analysis of Lidar Measurement
 
 #### Measurement Process:
 
