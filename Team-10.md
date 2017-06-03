@@ -71,6 +71,7 @@ By doing this, we will get the longest effective distance. Repeating the measure
 Our measurement of the maximal measuring height  of the Lidar can be ddivided into serveral steps
 
 1. We have got the data of return distance at the former measurement. According to the figure and the parameters we have known(including angle and maximal distance), we can calculate a theoretical value of the maximal measuring height.
+![](http://a3.qpic.cn/psb?/V13tkfaJ4efPrA/wpotFRXGH9WeEUXFg16l9E.XSHqD3Luc4xHDhQcbS6w!/b/dBkBAAAAAAAA&bo=WwH.AAAAAAADB4Y!&rf=viewer_4)
 2. If the angle is negative, the detection of the Lidar is always blocked by the ground. So we only detect the height when the angle is positive. The lowest height can be estimated using the highest height.
 3. We can choose a high building as a target and move the Lidar front and back to find the largest value of the Lidar's vertical parameters.
 4. Compare the largest value with the theoretical value. If there is a clear error, repeat the measurement
