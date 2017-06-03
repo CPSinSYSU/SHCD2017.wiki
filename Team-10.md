@@ -75,8 +75,8 @@ Our measurement of the maximal measuring height  of the Lidar can be ddivided in
 2. If the angle is negative, the detection of the Lidar is always blocked by the ground. So we only detect the height when the angle is positive. The lowest height can be estimated using the highest height.
 3. We can choose a high building as a target and move the Lidar front and back to find the largest value of the Lidar's vertical parameters.
 4. Compare the largest value with the theoretical value. If there is a clear error, repeat the measurement
-# Result Analysis of Lidar Measurement
 
+# Result Analysis of Lidar Measurement
 #### Measurement Process:
 
 before the test, the box was marked by a white square in fig1.
