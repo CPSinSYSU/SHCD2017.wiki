@@ -168,7 +168,9 @@ Moreover, the actual measured maximum distance conforms to the criterion of Velo
 
 
 
-Cavaliers are champion!!!! God bless Curry.  
+  
+PS: NBA Game 3
+Cavaliers are champion!!!! God bless Curry. Good night!  
 
 
 
