@@ -164,7 +164,11 @@ Obviously, we reached that the maximum distance the Lidar can achieve is 79.7, w
 #### Error Analysis    
 The error between the result of the manual tape measurement and Lidar data procession is not very large, but is still existed. Mainly, it attributes to the lack of precision in the manual measurement. The tape is only 50 long so that we had to expend it. But we can not probably assert the measurement without any deviation. And we know that the box and Lidar is not in the same height, so deviation in z-coordinate is sometimes inevitable. Generally, The error is so small that is within acceptable limits.     
 
-Moreover, the actual measured maximum distance conforms to the criterion of Velodyne's Manual, which suggests that the distance is up to 70m. Though the measurement is still limited by the personal operation and is not particular in high precision, but we are actually impossible to get this high precision with so many inevitable and persistently changeable environmental factors that needed to be considered, and without any other high precision tools for help.   
+Moreover, the actual measured maximum distance conforms to the criterion of Velodyne's Manual, which suggests that the distance is up to 70m. Though the measurement is still limited by the personal operation and is not particular in high precision, but we are actually impossible to get this high precision with so many inevitable and persistently changeable environmental factors that needed to be considered, and without any other high precision tools for help.  
+
+
+
+Cavaliers are champion!!!! God bless Curry.  
 
 
 
