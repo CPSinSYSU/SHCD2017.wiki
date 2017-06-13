@@ -83,4 +83,4 @@ we have some problems in configuration before writing.Some profiles is not in th
 
 ![](http://a2.qpic.cn/psb?/V13jFUDG3JAwon/NnzgOPb9ZNdjR0oiv5Bj8cfXxPWvXTVXieJdFqOD0MU!/b/dBgBAAAAAAAA&bo=wAMwAgAAAAARB8E!&rf=viewer_4)
 
-得到的结果显示着目标距离大概在11米左右。
+得到的结果显示着目标距离大概在11.5米左右。
