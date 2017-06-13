@@ -65,7 +65,7 @@ The program begin to determine how many lines are of the current use of LiDAR. O
 ,including a variety of parameters definitions and initialization for the LiDAR test.And the source of these parameters are in **velodyne.ini**, we can have a roughly look:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic1.png)<p>
 We can see there are some settings for the laser's maximum and minimum detection distances,and we can also adjust the parameters to achieve our filter here.After configuring the configuration file, we can see a lot of operations of threads. The process is very complex. In general, it is to create a few threads, and set their priority, scheduling algorithms. Then extract a few key steps:
-```
+```bush
 pthread_create(&(g_socket_th), NULL, &(SocketThread), NULL);
 ...
 pthread_create(&(g_opengl_th), NULL, &(OpenGLThread), NULL);
