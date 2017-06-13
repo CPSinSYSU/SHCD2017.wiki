@@ -78,4 +78,3 @@ we have some problems in configuration before writing.Some profiles is not in th
 ![](http://i1.buimg.com/1949/89af42c8ba5cf6a6.png)
 
 最后剩下的点就全部都是箱子的点的了，可以把扫描到的非零的点全部用于计算。
-22
