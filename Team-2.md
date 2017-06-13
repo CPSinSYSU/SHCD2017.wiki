@@ -56,7 +56,7 @@ Height: adjust the corresponding distance, the vertical direction according to a
 ## Project analysis and summary
 ### 1 Everything starts from the Main function.
 First lets start to analyze the **VelodyneViewer_main.cpp**,which is the beginning of the entire project where the main function is defined,
-```shell
+```ruby
 char lidar_type[64] = "Velodyne-HDL-32E";
 ...
 LoadCfgVeloView(g_CfgVeloView, "./velodyne.ini");
@@ -72,7 +72,7 @@ pthread_create(&(g_opengl_th), NULL, &(OpenGLThread), NULL);
 ```
 The main function is running currently and can be viewed as a main thread.Here it creates two sub-threads,which were named `g_socket_th` and ` g_opengl_th`.For the function `pthread_create`, the third argument is the startingposition of the thread function, which means that the thread will actually run from this function.
 After creating these threads, then the following statements are applied:
-```shell
+```ruby
 pthread_join(g_opengl_th, NULL);
 pthread_join(g_socket_th, NULL);
 ```
@@ -86,7 +86,7 @@ Finally,after a long connection establishment,it enters a big loop:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic3.png)<p>
 Then you can get it, after connecting, it is start reading the data.So this loop is constantly reading data from LiDAR.It an be roughly divided into `recvfrom`, `isNewScan`, `recvPacket` three steps:
 #### 2.1 recvfrom
-```shell
+```ruby
 bytes_received = recvfrom(sockfd,
                           (char*)&pkt, sizeof(pkt),
                           0,
@@ -94,14 +94,14 @@ bytes_received = recvfrom(sockfd,
 ```
 The first step is still using the function provided by socket programming to read the bytes stream from the server, or the packet. The read packets are then analyzed.
 #### 2.2 isNewScan
-```shell
+```ruby
 velodyneDriver.isNewScan(pkt)
 ```
 The second step is the operation `isNewScan`.It is used to determine whether the data of the current package is obtained by a new period. Its definition is in **velodynedriver.cpp**:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic4.png)<p>
 The verdict is that the header is checked to see if it has been tampered with, and then see if it is the initial value -1.The key is to compare the current rotation angle of the first block of the current packet with the last rotation angle, and to make sure that the rotation angle is already >= 360 °.It means the LiDar turn a new round so that we get a new packet.Once it is truly a new loop of data, it starts to determine where the next data location should be written in the buffer.
 #### 2.3 recvPacket
-```shell
+```ruby
 velodyneDriver.recvPacket(pkt, g_scanBuffer[g_scanBufferWriteIdx])
 ```
 Thirdly, after checking the above package order, at that moment, it has decided the new position of the buffer, then call this function to write data into the buffer of the object `velodyneDriver`.You may make a little impression on this section. The first time we wrote the program, we were asked to make certain changes from this place.Each packet consists of 12 fires and each fire contians of 32 lasers at 32 different altitudes.For the data which are in the range of minimum and maximum distances, it is made into a new package by using coordinate transformation , dimension conversion or other operations, and then added to the buffer.The 32-line LiDAR asks for more than 180 packets per loop.
@@ -109,7 +109,7 @@ Thirdly, after checking the above package order, at that moment, it has decided 
 Now the whole `SocketThread` is over.In a word,the operation of this section is establishing the connection to LiDAR then get the packets and store them constantly.
 ### 3.What did OpenGLThread do?
 We find the definition of this function.It is also in **velodyneThread.cpp**.The definition is very simple:
-```shell
+```ruby
 extern int argc_gl;
 extern char **argvs_gl;
 void* OpenGLThread(void* arg){
@@ -127,7 +127,7 @@ The `myDisplay` is improtant.It determines specific way to display the picture.
 The previous part is about operations of color, rotation, angle of view, rotation, scaling, translation and so on.The key is the choice of `show_state`.It determines what to do next:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic6.png)<p>
 And at the top of this file, it is initialized:
-```shell
+```ruby
 uint8_t show_state = SHOW_ALL_POINTS_BELOW;
 ```
 We can adjust the parameter to change the cunrent display mode.We choose to show the points above.Keep searching,we are going to analyze the `drawAllPoints`.
