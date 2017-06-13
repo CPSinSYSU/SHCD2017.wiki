@@ -42,8 +42,8 @@ char lidar_type[64] = "Velodyne-HDL-32E";
 ......
 LoadCfgVeloView(g_CfgVeloView, "./velodyne.ini");
 ```
-程序一开始判断了当前所使用的LiDAR是多少线的，我们实验用的就是32线的LiDAR。随后调用函数进行了全局配置。存储全局配置的对象在configconStruct文件中定义，包括了各种对于激光雷达测试过程中的参数初始化定义。而这些参数的来源都在velodyne.ini中，我们可以看一下大致的内容：
-![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic1.png)
+程序一开始判断了当前所使用的LiDAR是多少线的，我们实验用的就是32线的LiDAR。随后调用函数进行了全局配置。存储全局配置的对象在configconStruct文件中定义，包括了各种对于激光雷达测试过程中的参数初始化定义。而这些参数的来源都在velodyne.ini中，我们可以看一下大致的内容：<p>
+![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic1.png)<p>
 可以看到这里就有一些对于激光最大最小检测距离的设置，我们也是对这里的参数进行调整从而实现我们的filter。
 配置完全局配置文件之后，往下看到有一大堆的关于线程的操作。过程非常的复杂，概括来说，就是创建出几个线程，并且设置他们的优先级、调度算法等。那么提取出其中几个关键的步骤：
 ```
@@ -102,22 +102,22 @@ void* OpenGLThread(void* arg){
 ```
 只是执行了两个函数，从第一个函数就可以猜想，这些操作是和GLUT相关的，它对GLUT进行初始化，在进行其他的GLUT使用之前必须调用一次，比较死板。那么关键还在下面MyGLDispIni函数的执行。
 #### 3.1 MyGLDispIni
-该函数的定义在velodyneDraw.cpp当中，从文件名称可以猜想这个函数是和绘图有关的。
-![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic5.png)
+该函数的定义在velodyneDraw.cpp当中，从文件名称可以猜想这个函数是和绘图有关的。<p>
+![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic5.png)<p>
 还是借助GLUT中的库函数执行了一系列的操作，包括设置显示模式、窗口大小和名称、改变窗口的响应和键盘操作窗口的响应等。对于SpecialKey，我们在实验过程中，通过方向键、pgup、pgdn就可以调整观察角度。
 而最关键的就是myDisplay，决定了具体显示的方式。
 #### 3.2 myDisplay
-前面都是关于颜色、旋转、视角、旋转、缩放、平移等操作，关键在于对show_state这个参数的选择上，决定了接下来要执行什么样的操作。
-![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic6.png)
+前面都是关于颜色、旋转、视角、旋转、缩放、平移等操作，关键在于对show_state这个参数的选择上，决定了接下来要执行什么样的操作。<p>
+![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic6.png)<p>
 而在文件的最上方，就对其进行了初始化
 ```
 uint8_t show_state = SHOW_ALL_POINTS_BELOW;
 ```
 上面也分析过了，可以对这个参数进行调整，从而改变当前的显示模式，我们选择了只显示平面以上的所有点。继续向下探寻，就是drawAllPoints这个函数。
-#### 3.3 drawAllPoints
-![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic7.png)
-首先根据传进来的参数，设置了circle_start和circle_end两个参数，后者设置的是一个fire下有多少个laser即32，前者这是设置对每一个fire从哪一个开始输出。如果设置的是高于地面的话，那么就是从23才开始，有效过滤掉很多的点。
-![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic8.png)
+#### 3.3 drawAllPoints<p>
+![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic7.png)<p>
+首先根据传进来的参数，设置了circle_start和circle_end两个参数，后者设置的是一个fire下有多少个laser即32，前者这是设置对每一个fire从哪一个开始输出。如果设置的是高于地面的话，那么就是从23才开始，有效过滤掉很多的点。<p>
+![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic8.png)<p>
 最后终于到了产生图像的时候，每次的输出都是将同一水平高度的所有点输出，再输出下一高度。初始设置下，第一象限的点为绿色，第二象限的点为红色，第三象限为浅蓝色。第四象限为深蓝色。
 
 ### 4 总结
