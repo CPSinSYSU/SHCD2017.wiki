@@ -32,53 +32,45 @@ Height: adjust the corresponding distance, the vertical direction according to a
 
 ### Reference
 [1] Su Chunyan.Research on the Method of Multi-parameter System Error Calibration of Airborne LIDAR[D].Chang'an University,Xi'an,China.2015.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## 工程分析和项目总结
-### 1 一切从Main函数开始
-首先从**VelodyneViewer_main.cpp**程序开始分析，这里定义了main函数，是整个工程开始的地方。
-```bash
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+## Project analysis and summary
+### 1 Everything starts from the Main function.
+First lets start to analyze the **VelodyneViewer_main.cpp**,which is the beginning of the entire project where the main function is defined,
+```ruby
 char lidar_type[64] = "Velodyne-HDL-32E";
 ...
 LoadCfgVeloView(g_CfgVeloView, "./velodyne.ini");
 ```
-程序一开始判断了当前所使用的LiDAR是多少线的，我们实验用的就是32线的LiDAR。随后调用函数进行了全局配置。存储全局配置的对象在**configconStruct.h**文件中定义，包括了各种对于激光雷达测试过程中的参数初始化定义。而这些参数的来源都在**velodyne.ini**中，我们可以看一下大致的内容：<p>
+The program begin to determine how many lines are of the current use of LiDAR. Our experiment uses the 32-line LiDAR. Then it calls the function to perform the global configuration.The objects that store the global configuration are defined in the **configconStruct.h**
+,including a variety of parameters definitions and initialization for the LiDAR test.And the source of these parameters are in **velodyne.ini**, we can have a roughly look:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic1.png)<p>
-可以看到这里就有一些对于激光最大最小检测距离的设置，我们也是对这里的参数进行调整从而实现我们的filter。
-配置完全局配置文件之后，往下看到有一大堆的关于线程的操作。过程非常的复杂，概括来说，就是创建出几个线程，并且设置他们的优先级、调度算法等。那么提取出其中几个关键的步骤：
+We can see there are some settings for the laser's maximum and minimum detection distances,and we can also adjust the parameters to achieve our filter here.After configuring the configuration file, we can see a lot of operations of threads. The process is very complex. In general, it is to create a few threads, and set their priority, scheduling algorithms. Then extract a few key steps:
 ```
 pthread_create(&(g_socket_th), NULL, &(SocketThread), NULL);
 ...
 pthread_create(&(g_opengl_th), NULL, &(OpenGLThread), NULL);
 ```
-main函数当前正在运行，可以看做是主线程，而在这里就创建了两个子线程，分别命名为`g_socket_th`和`g_opengl_th`th。对于`pthread_create`这个函数来说，第三个参数就是线程函数的起止位置，也就是说线程实际运行的时候将会从这个函数开始执行。
-创建完这些线程之后，那么就运用了下面的语句：
+The main function is running currently and can be viewed as a main thread.Here it creates two sub-threads,which were named `g_socket_th` and ` g_opengl_th`.For the function `pthread_create`, the third argument is the startingposition of the thread function, which means that the thread will actually run from this function.
+After creating these threads, then the following statements are applied:
 ```
 pthread_join(g_opengl_th, NULL);
 pthread_join(g_socket_th, NULL);
 ```
-这个函数的意义是，将子线程加入到队列当中去，而且主线程必须要等这两个线程都结束之后，才能够结束。剩下还有一些代码是说讲线程结束的，不必分析。也就是说，程序就是从这里正式开始运行了。而最为关键的，就是两个线程背后的起始函数，我们接下来的两个版块将分别对这两个线程函数进行分析。
+The meaning of this function is to add the child threads to the queue.The main thread must wait for the two threads are completed then it can be ended.The following codes are talking about the end of the thread,so we do not have to analyze them.The most important thing is the two starting functions behind the threads, we will anlyze the functions in the next two sections.
 
-### 2 SocketThread做了什么
-首先来看`SocketThread`这个线程函数，因为它是先被创建出来的。借助编辑器我们跳转到它的定义位置，在**velodyneThread.cpp**中。<p>
+### 2 What did SocketThread do?
+Firstly we analyze the `SocketThread`.We jumped to its definition with the help of the editor.It is in **velodyneThread.cpp**:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic2.png)<p>
-函数一开始定义了一个packet的对象和一个Driver的对象，然后就是冗长的一大堆的代码。上网查找资料得知，这些是关于window下Sokcet套接字编程的。回想我们当时测试的时候，电脑和LiDAR是通过网线连接的，那么前面的这些准备工作就是来让本地程序与LiDAR构建起连接。相关的设置包括协议域、类型、协议层等。这里和函数的核心部分无关，不做详细分析。
-终于，在经过了漫长的连接建立之后，进入了一个大循环。<p>
+At the beginning of the function,it defines a `packet` object and a `Driver` object. Then there are a lot of lengthy codes.By searching information from the Internet,we know that these are about Socket programming under Windows.Looking back on our test, the computer and LiDAR were connected via a network cable.So the preceding preparations are to make the local program connect to the LiDAR.Related settings include protocol fields, types, protocol layers, and so on.These has nothing to do with the core of the project,so we do not make a detailed analysis.
+Finally,after a long connection establishment,it enters a big loop:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic3.png)<p>
-那么你一定可以想得到，连接之后，当然就要开始读数据了。所以这个循环就是不断从LiDAR那边读取数据出来的。大致可以分为recvfrom、isNewScan、recvPacket三个步骤:
+Then you can get it, after connecting, it is start reading the data.So this loop is constantly reading data from LiDAR.It an be roughly divided into `recvfrom`, `isNewScan`, `recvPacket` three steps:
 #### 2.1 recvfrom
 ```
 bytes_received = recvfrom(sockfd,
@@ -86,25 +78,23 @@ bytes_received = recvfrom(sockfd,
                           0,
                           (struct sockaddr *)&client, &client_length);
 ```
-第一步还是借助套接字编程所提供的函数，将字节流从服务端读取出来，也就是一个个的数据包。接下来对读取到的数据包进行分析。
+The first step is still using the function provided by socket programming to read the bytes stream from the server, or the packet. The read packets are then analyzed.
 #### 2.2 isNewScan
 ```
 velodyneDriver.isNewScan(pkt)
 ```
-第二步执行的是isNewScan这个操作，它的作用是判断当前的包是否是扫描新的一周所得到的数据。它的定义在**velodyneDriver.cpp**中。<p>
+The second step is the operation `isNewScan`.It is used to determine whether the data of the current package is obtained by a new period. Its definition is in **velodynedriver.cpp**:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic4.png)<p>
-其判断过程是，先检查包头看是否被篡改，然后看是不是初始值。最关键的是拿当前数据包的第一个block的旋转角来和上一次的旋转角做对比，看看旋转的角度保证已经>=360°了，这样就意味着转完了一圈，足够作为一个新的数据包。
-那么一旦判定是新的一圈得到的数据，就就要开始判断下一个应该写在缓冲区的数据位置在哪里。
+The verdict is that the header is checked to see if it has been tampered with, and then see if it is the initial value -1.The key is to compare the current rotation angle of the first block of the current packet with the last rotation angle, and to make sure that the rotation angle is already >= 360 °.It means the LiDar turn a new round so that we get a new packet.Once it is truly a new loop of data, it starts to determine where the next data location should be written in the buffer.
 #### 2.3 recvPacket
 ```
 velodyneDriver.recvPacket(pkt, g_scanBuffer[g_scanBufferWriteIdx])
 ```
-第三步，在检查完上面的包的顺序之后，此时已经决定了新的包写入的缓冲区的位置，那么就调用这个函数放到velodyneDriver这个对象的成员缓冲区当中去存储。大家应该对这一部分有一点印象，我们第一次写程序的时候就是从这个地方开始要求我们做出一定的修改的，每个packet包括12次fire，每个fire往32个高度发射了32个laser。对满足最大、最小具体范围条件内的数据，通过坐标转换、量纲转换等操作，整理成一个新的包，然后加到缓冲区当中去。32线的LiDAR要求每一圈下来获取到的包具有180个以上。
+Thirdly, after checking the above package order, at that moment, it has decided the new position of the buffer, then call this function to write data into the buffer of the object `velodyneDriver`.You may make a little impression on this section. The first time we wrote the program, we were asked to make certain changes from this place.Each packet consists of 12 fires and each fire contians of 32 lasers at 32 different altitudes.For the data which are in the range of minimum and maximum distances, it is made into a new package by using coordinate transformation , dimension conversion or other operations, and then added to the buffer.The 32-line LiDAR asks for more than 180 packets per loop.
 #### 2.4 conclusion
-那么到了这里，整个`SocketThread`的过程就到这里结束了。总之这一部分执行的操作就是和LiDAR构建起连接，不断地获取数据包，然后存储下来。
-
-### 3.OpenGLThread做了什么
-找到这个函数的定义，同样也是在**velodyneThread.cpp**下，定义非常简单：
+Now the whole `SocketThread` is over.In a word,the operation of this section is establishing the connection to LiDAR then get the packets and store them constantly.
+### 3.What did OpenGLThread do?
+We find the definition of this function.It is also in **velodyneThread.cpp**.The definition is very simple:
 ```
 extern int argc_gl;
 extern char **argvs_gl;
@@ -113,27 +103,27 @@ void* OpenGLThread(void* arg){
     MyGLDispIni();
 }
 ```
-只是执行了两个函数，从第一个函数就可以猜想，这些操作是和GLUT相关的，它对GLUT进行初始化，在进行其他的GLUT使用之前必须调用一次，比较死板。那么关键还在下面`MyGLDispIni`函数的执行。
+It just executes two funcitions.We can imagine from the name of the first function that these operations are about GLUT.The `glutInit` initializes the GLUT.It has to be called once before any other GLUT functions,which is rigid.So the keys are in the following function `MyGLDispIni`:
 #### 3.1 MyGLDispIni
-该函数的定义在velodyneDraw.cpp当中，从文件名称可以猜想这个函数是和绘图有关的。<p>
+Its definition is in **velodyneDraw.cpp**.We can imaigine from its name that it is about drawing pictures:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic5.png)<p>
-还是借助GLUT中的库函数执行了一系列的操作，包括设置显示模式、窗口大小和名称、改变窗口的响应和键盘操作窗口的响应等。对于`SpecialKey`，我们在实验过程中，通过方向键、pgup、pgdn就可以调整观察角度。
-而最关键的就是`myDisplay`，决定了具体显示的方式。
+With the help of a GLUT of library it performs a series of operations, including setting the display mode, the window size and name, the response of chaging the window , keyboard response, etc.For `SpecialKey`, when we did the experiment,we can change the angle with the direction key , pgup and pgdn.<br>
+The `myDisplay` is improtant.It determines specific way to display the picture.
 #### 3.2 myDisplay
-前面都是关于颜色、旋转、视角、旋转、缩放、平移等操作，关键在于对show_state这个参数的选择上，决定了接下来要执行什么样的操作。<p>
+The previous part is about operations of color, rotation, angle of view, rotation, scaling, translation and so on.The key is the choice of `show_state`.It determines what to do next:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic6.png)<p>
-而在文件的最上方，就对其进行了初始化
+And at the top of this file, it is initialized:
 ```
 uint8_t show_state = SHOW_ALL_POINTS_BELOW;
 ```
-上面也分析过了，可以对这个参数进行调整，从而改变当前的显示模式，我们选择了只显示平面以上的所有点。继续向下探寻，就是`drawAllPoints`这个函数。
+We can adjust the parameter to change the cunrent display mode.We choose to show the points above.Keep searching,we are going to analyze the `drawAllPoints`.
 #### 3.3 drawAllPoints<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic7.png)<p>
-首先根据传进来的参数，设置了`circle_start`和`circle_end`两个参数，后者设置的是一个fire下有多少个laser即32，前者这是设置对每一个fire从哪一个开始输出。如果设置的是高于地面的话，那么就是从23才开始，有效过滤掉很多的点。<p>
+According to the incoming parameters, set two parameters `circle_start` and `circle_end`.The latter sets the number of lasers of a fire which is 32, and the former sets the begin number of the output of each fire.If the mode is "above",then it begins at 23.It filters many points effectively.<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic8.png)<p>
-最后终于到了产生图像的时候，每次的输出都是将同一水平高度的所有点输出，再输出下一高度。初始设置下，第一象限的点为绿色，第二象限的点为红色，第三象限为浅蓝色。第四象限为深蓝色。
+At last it is time to produce images.Every time it outputs all points at the same altitude then the next altitude.Under the initialization, points in the first quadrant are green, points in the second quadrant are red, points in the third quadrant are light blue and points in the first quadrant are dark blue.
 
-### 4 总结
+### 4 Conclusion
 到这里其实整个运行框架都理解的差不多了。
 
 
