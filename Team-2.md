@@ -54,37 +54,38 @@ Height: adjust the corresponding distance, the vertical direction according to a
 <br>
 <br>
 ## Project analysis and summary
-### 1 Everything starts from the Main function.
+### 1 Everything starts from the Main function
 First lets start to analyze the **VelodyneViewer_main.cpp**,which is the beginning of the entire project where the main function is defined,
 ```shell
 char lidar_type[64] = "Velodyne-HDL-32E";
 ...
 LoadCfgVeloView(g_CfgVeloView, "./velodyne.ini");
 ```
-The program begin to determine how many lines are of the current use of LiDAR. Our experiment uses the 32-line LiDAR. Then it calls the function to perform the global configuration.The objects that store the global configuration are defined in the **configconStruct.h**
-,including a variety of parameters definitions and initialization for the LiDAR test.And the source of these parameters are in **velodyne.ini**, we can have a roughly look:<p>
+The program begin to determine how many lines are of the current LiDAR. Our experiment uses the 32-line LiDAR. Then it calls the function to perform the global configuration.The objects that store the global configuration are defined in the **configconStruct.h**
+,including a variety of parameters' definitions and initialization for the LiDAR test. And the source of these parameters are in **velodyne.ini**, we can have a roughly look:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic1.png)<p>
-We can see there are some settings for the laser's maximum and minimum detection distances,and we can also adjust the parameters to achieve our filter here.After configuring the configuration file, we can see a lot of operations of threads. The process is very complex. In general, it is to create a few threads, and set their priority, scheduling algorithms. Then extract a few key steps:
+We can see there are some settings for the laser's maximum and minimum detection distances, and we can also adjust the parameters to realize our filter here.<br>
+After configuring the configuration file, we can see a lot of operations of threads. The process is very complex. In general, it creates a few threads and sets their priority and scheduling algorithms. Then extract a few key steps:
 ```shell
 pthread_create(&(g_socket_th), NULL, &(SocketThread), NULL);
 ...
 pthread_create(&(g_opengl_th), NULL, &(OpenGLThread), NULL);
 ```
-The main function is running currently and can be viewed as a main thread.Here it creates two sub-threads,which were named `g_socket_th` and ` g_opengl_th`.For the function `pthread_create`, the third argument is the startingposition of the thread function, which means that the thread will actually run from this function.
-After creating these threads, then the following statements are applied:
+The main function is running currently and can be viewed as a main thread.Here it creates two sub-threads,which were named `g_socket_th` and `g_opengl_th`. For the function `pthread_create`, the third argument is the starting address of the thread function, which means the thread will actually run at this function's address.<br>
+After creating these threads, then the following statements are executed:
 ```shell
 pthread_join(g_opengl_th, NULL);
 pthread_join(g_socket_th, NULL);
 ```
-The meaning of this function is to add the child threads to the queue.The main thread must wait for the two threads are completed then it can be ended.The following codes are talking about the end of the thread,so we do not have to analyze them.The most important thing is the two starting functions behind the threads, we will anlyze the functions in the next two sections.
+The meaning of this function is to add the sub-threads to the queue.The main thread must wait for the two threads are completed then it can be ended.The following codes are talking about the end of the thread,so we do not have to analyze them.The most important thing is the two starting functions behind the threads. We will anlyze the functions in the next two sections.
 
 ### 2 What did SocketThread do?
 Firstly we analyze the `SocketThread`.We jumped to its definition with the help of the editor.It is in **velodyneThread.cpp**:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic2.png)<p>
-At the beginning of the function,it defines a `packet` object and a `Driver` object. Then there are a lot of lengthy codes.By searching information from the Internet,we know that these are about Socket programming under Windows.Looking back on our test, the computer and LiDAR were connected via a network cable.So the preceding preparations are to make the local program connect to the LiDAR.Related settings include protocol fields, types, protocol layers, and so on.These has nothing to do with the core of the project,so we do not make a detailed analysis.
+At the beginning of the function,it defines a `packet` object and a `Driver` object. Then there are a lot of lengthy codes.By searching information from the Internet,we know that these are about Socket programming under Windows.Looking back on our test, we connected the computer and LiDAR via a network cable.So the preceding preparations are to make the local program connect to the LiDAR.Related settings include protocol fields, types, protocol layers, and so on.These has nothing to do with the core of the project, so we do not make a detailed analysis here.<br>
 Finally,after a long connection establishment,it enters a big loop:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic3.png)<p>
-Then you can get it, after connecting, it is start reading the data.So this loop is constantly reading data from LiDAR.It an be roughly divided into `recvfrom`, `isNewScan`, `recvPacket` three steps:
+Then you can get it, after connecting, it is start reading the data.So this loop is constantly reading data from LiDAR.It an be roughly divided into three steps, `recvfrom`, `isNewScan` and `recvPacket`:
 #### 2.1 recvfrom
 ```shell
 bytes_received = recvfrom(sockfd,
@@ -92,21 +93,23 @@ bytes_received = recvfrom(sockfd,
                           0,
                           (struct sockaddr *)&client, &client_length);
 ```
-The first step is still using the function provided by socket programming to read the bytes stream from the server, or the packet. The read packets are then analyzed.
+The first step is still using the function provided by socket programming to read the bytes stream from the server, or the packet. The read packets are then to be analyzed.
 #### 2.2 isNewScan
 ```shell
 velodyneDriver.isNewScan(pkt)
 ```
 The second step is the operation `isNewScan`.It is used to determine whether the data of the current package is obtained by a new period. Its definition is in **velodynedriver.cpp**:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic4.png)<p>
-The verdict is that the header is checked to see if it has been tampered with, and then see if it is the initial value -1.The key is to compare the current rotation angle of the first block of the current packet with the last rotation angle, and to make sure that the rotation angle is already >= 360 °.It means the LiDar turn a new round so that we get a new packet.Once it is truly a new loop of data, it starts to determine where the next data location should be written in the buffer.
+The verdict is that the header is checked to see if it has been tampered with, and then see if its value is still -1.The key is to compare the current rotation angle of the first block of the current packet with the last rotation angle, and to make sure that the rotation angle is already >= 360 °.It means the LiDar turn a new round so that we get a new packet.<br>
+Once it is truly a new circle , it starts to determine where the next data location of the buffer should be written in.
 #### 2.3 recvPacket
 ```shell
 velodyneDriver.recvPacket(pkt, g_scanBuffer[g_scanBufferWriteIdx])
 ```
-Thirdly, after checking the above package order, at that moment, it has decided the new position of the buffer, then call this function to write data into the buffer of the object `velodyneDriver`.You may make a little impression on this section. The first time we wrote the program, we were asked to make certain changes from this place.Each packet consists of 12 fires and each fire contians of 32 lasers at 32 different altitudes.For the data which are in the range of minimum and maximum distances, it is made into a new package by using coordinate transformation , dimension conversion or other operations, and then added to the buffer.The 32-line LiDAR asks for more than 180 packets per loop.
+Thirdly, after checking the above package order, at that moment, it has decided the new position of the buffer. Then it calls the function to write data into the buffer of the object `velodyneDriver`.You may make a little impression on this section. The first time we wrote the program, we were asked to make some changes from this place.Each packet consists of 12 fires and each fire contians of 32 lasers at 32 different altitudes.For the data which are in the range of minimum and maximum distances, it is made into a new packet by using coordinate transformation , dimension conversion and other operations, and then added to the buffer.The 32-line LiDAR asks for more than 180 packets per loop.
 #### 2.4 conclusion
 Now the whole `SocketThread` is over.In a word,the operation of this section is establishing the connection to LiDAR then get the packets and store them constantly.
+
 ### 3.What did OpenGLThread do?
 We find the definition of this function.It is also in **velodyneThread.cpp**.The definition is very simple:
 ```shell
@@ -121,7 +124,7 @@ It just executes two funcitions.We can imagine from the name of the first functi
 #### 3.1 MyGLDispIni
 Its definition is in **velodyneDraw.cpp**.We can imaigine from its name that it is about drawing pictures:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic5.png)<p>
-With the help of a GLUT of library it performs a series of operations, including setting the display mode, the window size and name, the response of chaging the window , keyboard response, etc.For `SpecialKey`, when we did the experiment,we can change the angle with the direction key , pgup and pgdn.<br>
+With the help of a GLUT of library it performs a series of operations, including setting the display mode, the window size and name, the response of chaging the window , keyboard response, etc.For `SpecialKey`, when we did the experiment,we can change the angle with the direction keys , pgup and pgdn.<br>
 The `myDisplay` is improtant.It determines specific way to display the picture.
 #### 3.2 myDisplay
 The previous part is about operations of color, rotation, angle of view, rotation, scaling, translation and so on.The key is the choice of `show_state`.It determines what to do next:<p>
@@ -130,19 +133,13 @@ And at the top of this file, it is initialized:
 ```shell
 uint8_t show_state = SHOW_ALL_POINTS_BELOW;
 ```
-We can adjust the parameter to change the cunrent display mode.We choose to show the points above.Keep searching,we are going to analyze the `drawAllPoints`.
+We can adjust the parameter to change the cunrent display mode.We choose to show the points above.Keep looking,we are going to analyze the `drawAllPoints`.
 #### 3.3 drawAllPoints<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic7.png)<p>
-According to the incoming parameters, set two parameters `circle_start` and `circle_end`.The latter sets the number of lasers of a fire which is 32, and the former sets the begin number of the output of each fire.If the mode is "above",then it begins at 23.It filters many points effectively.<p>
+According to the incoming parameters, it sets two parameters `circle_start` and `circle_end`.The latter sets the number of lasers of a fire which is 32, and the former sets the begin number of the output of each fire.If the mode is "above",then it begins at 23.It filters many points effectively.<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic8.png)<p>
 At last it is time to produce images.Every time it outputs all points at the same altitude then the next altitude.Under the initialization, points in the first quadrant are green, points in the second quadrant are red, points in the third quadrant are light blue and points in the first quadrant are dark blue.
 
 ### 4 Conclusion
-到这里其实整个运行框架都理解的差不多了。
-
-
-
-
-
 
 
