@@ -96,7 +96,7 @@ bytes_received = recvfrom(sockfd,
 The first step is still using the function provided by socket programming to read the bytes stream from the server, or the packet. The read packets are then to be analyzed.
 #### 2.2 isNewScan
 ```shell
-velodyneDriver.isNewScan(pkt)
+velodyneDriver.isNewScan(pkt);
 ```
 The second step is the operation `isNewScan`.It is used to determine whether the data of the current package is obtained by a new period. Its definition is in **velodynedriver.cpp**:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic4.png)<p>
