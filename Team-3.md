@@ -81,6 +81,3 @@ we have some problems in configuration before writing.Some profiles is not in th
 
 过滤的只剩下红色点，所以在绘图过程中，描点时对于红色点，打印出坐标，同时计算出横向距离并打印。
 
-![](http://a2.qpic.cn/psb?/V13jFUDG3JAwon/NnzgOPb9ZNdjR0oiv5Bj8cfXxPWvXTVXieJdFqOD0MU!/b/dBgBAAAAAAAA&bo=wAMwAgAAAAARB8E!&rf=viewer_4)
-
-得到的结果显示着目标距离大概在11.5米左右。
