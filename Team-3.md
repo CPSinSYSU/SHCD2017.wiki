@@ -76,5 +76,7 @@ we have some problems in configuration before writing.Some profiles is not in th
 ![](http://i1.buimg.com/1949/89af42c8ba5cf6a6.png)
 
 最后剩下的点就全部都是箱子的点的了，可以把扫描到的非零的点全部用于计算。
+
 ![](http://i1.buimg.com/1949/89af42c8ba5cf6a6.png)
+
 过滤的只剩下红色点，所以在绘图过程中，描点时对于红色点，打印出坐标，同时计算出横向距离并打印。
