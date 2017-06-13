@@ -60,11 +60,11 @@ pthread_join(g_socket_th, NULL);
 这个函数的意义是，将子线程加入到队列当中去，而且主线程必须要等这两个线程都结束之后，才能够结束。剩下还有一些代码是说讲线程结束的，不必分析。也就是说，程序就是从这里正式开始运行了。而最为关键的，就是两个线程背后的起始函数，我们接下来的两个版块将分别对这两个线程函数进行分析。
 
 2 SocketThread做了什么
-首先来看SocketThread这个线程函数，因为它是先被创建出来的。借助编辑器我们跳转到它的定义位置，在**velodyneThread.cpp**中。
-![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic2.png)
+首先来看SocketThread这个线程函数，因为它是先被创建出来的。借助编辑器我们跳转到它的定义位置，在**velodyneThread.cpp**中。<p>
+![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic2.png)<p>
 函数一开始定义了一个packet的对象和一个Driver的对象，然后就是冗长的一大堆的代码。上网查找资料得知，这些是关于window下Sokcet套接字编程的。回想我们当时测试的时候，电脑和LiDAR是通过网线连接的，那么前面的这些准备工作就是来让本地程序与LiDAR构建起连接。相关的设置包括协议域、类型、协议层等。这里和函数的核心部分无关，不做详细分析。
-终于，在经过了漫长的连接建立之后，进入了一个大循环。
-![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic3.png)
+终于，在经过了漫长的连接建立之后，进入了一个大循环。<p>
+![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic3.png)<p>
 那么你一定可以想得到，连接之后，当然就要开始读数据了。所以这个循环就是不断从LiDAR那边读取数据出来的。大致可以分为以下三个步骤:
 #### 2.1 recvfrom
 ```
@@ -78,8 +78,8 @@ bytes_received = recvfrom(sockfd,
 ```
 velodyneDriver.isNewScan(pkt)
 ```
-第二步执行的是isNewScan这个操作，它的作用是判断当前的包是否是扫描新的一周所得到的数据。它的定义在velodyneDriver.cpp中。
-![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic4.png)
+第二步执行的是isNewScan这个操作，它的作用是判断当前的包是否是扫描新的一周所得到的数据。它的定义在velodyneDriver.cpp中。<p>
+![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic4.png)<p>
 其判断过程是，先检查包头看是否被篡改，然后看是不是初始值。最关键的是拿当前数据包的第一个block的旋转角来和上一次的旋转角做对比，看看旋转的角度保证已经>=360°了，这样就意味着转完了一圈，足够作为一个新的数据包。
 那么一旦判定是新的一圈得到的数据，就就要开始判断下一个应该写在缓冲区的数据位置在哪里。
 #### 2.3 recvPacket
@@ -121,6 +121,5 @@ uint8_t show_state = SHOW_ALL_POINTS_BELOW;
 最后终于到了产生图像的时候，每次的输出都是将同一水平高度的所有点输出，再输出下一高度。初始设置下，第一象限的点为绿色，第二象限的点为红色，第三象限为浅蓝色。第四象限为深蓝色。
 
 ### 4 总结
-
 
 
