@@ -68,8 +68,6 @@ we have some problems in configuration before writing.Some profiles is not in th
 第一步 过滤器滤波
 实验要求是只需要正前方的数据，也就是说滤波是有范围的，这里用的方案是按点的分布强行划分范围，为±45°。
 
-![](http://i2.muimg.com/1949/3bf5800aa7bdb031.png)
-
 ![](http://i2.muimg.com/1949/ea7b203e532a9be2.png)
 
 去除了范围外的点后，剩下的全部都是雷达扫描出来的点（并不是后期画上去的）。之前我用的是类似腐蚀的方法来做的滤波，但是效果一直没有，计算量还太大，算法太复杂，最后舍弃。（代码还在不过被注释）。
