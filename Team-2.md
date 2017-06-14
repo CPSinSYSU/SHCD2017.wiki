@@ -59,7 +59,7 @@ Height: adjust the corresponding distance, the vertical direction according to a
 ### Filter
 
 Let's first replay the `.pcap` file to find test target and determine the noise that must be removed.
-![](https://github.com/Luxiush/SHCD2017/tree/prj1lidar-G2/02%20lidar/wiki_img/running01.png)
+![](https://github.com/Luxiush/SHCD2017/blob/prj1lidar-G2/02%20lidar/wiki_img/running01.png)
 
 From the image above we can find our target easily even thought there are many noise far away from the target.However, in order to print the targt point out one by one and find lidar's max distance, we need further filter:
 * The first thing we can do is remove the circles in the picture, by **setting the defualt value of `show_state` to `SHOW_STATE_ABOVE`**.
