@@ -73,7 +73,7 @@ pthread_create(&(g_opengl_th), NULL, &(OpenGLThread), NULL);
 ```
 The main function is running currently and can be viewed as a main thread.Here it creates two sub-threads, which were named `g_socket_th` and `g_opengl_th`. For the function `pthread_create`, the third argument is the starting address of the thread function, which means the thread will actually run at this function's address.<br>
 After creating these threads, then the following statements are executed:
-```shell
+```c++
 pthread_join(g_opengl_th, NULL);
 pthread_join(g_socket_th, NULL);
 ```
@@ -87,7 +87,7 @@ Finally, after a long connection establishment, it enters a big loop:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic3.png)<p>
 Then you can get it, after connecting, it is start reading the data. So this loop is constantly reading data from LiDAR. It an be roughly divided into three steps, `recvfrom`, `isNewScan` and `recvPacket`:
 #### 2.1 recvfrom
-```shell
+```c++
 bytes_received = recvfrom(sockfd,
                           (char*)&pkt, sizeof(pkt),
                           0,
@@ -95,7 +95,7 @@ bytes_received = recvfrom(sockfd,
 ```
 The first step is still using the function provided by socket programming to read the bytes stream from the server, or the packet. The read packets are then to be analyzed.
 #### 2.2 isNewScan
-```shell
+```c++
 velodyneDriver.isNewScan(pkt);
 ```
 The second step is the operation `isNewScan`.It is used to determine whether the data of the current package is obtained by a new period. Its definition is in **velodynedriver.cpp**:<p>
@@ -103,7 +103,7 @@ The second step is the operation `isNewScan`.It is used to determine whether the
 The verdict is that the header is checked to see if it has been tampered with, and then see if its value is still -1. The key is to compare the current rotation angle of the first block of the current packet with the last rotation angle, and to make sure that the rotation angle is already >= 360 °. It means the LiDar turn a new round so that we get a new packet.<br>
 Once it is truly a new circle , it starts to determine where the next data location of the buffer should be written in.
 #### 2.3 recvPacket
-```shell
+```c++
 velodyneDriver.recvPacket(pkt, g_scanBuffer[g_scanBufferWriteIdx])
 ```
 Thirdly, after checking the above package order, at that moment, it has decided the new position of the buffer. Then it calls the function to write data into the buffer of the object `velodyneDriver`. You may make a little impression on this section. The first time we wrote the program, we were asked to make some changes from this place. Each packet consists of 12 fires and each fire contians of 32 lasers at 32 different altitudes.For the data which are in the range of minimum and maximum distances, it is made into a new packet by using coordinate transformation , dimension conversion and other operations, and then added to the buffer. The 32-line LiDAR asks for more than 180 packets per loop.
@@ -112,7 +112,7 @@ Now the whole `SocketThread` is over. In a word, the operation of this section i
 
 ### 3.What did OpenGLThread do?
 We find the definition of this function. It is also in **velodyneThread.cpp**. The definition is very simple:
-```shell
+```c++
 extern int argc_gl;
 extern char **argvs_gl;
 void* OpenGLThread(void* arg){
@@ -130,7 +130,7 @@ The `myDisplay` is improtant. It determines specific way to display the picture.
 The previous part is about operations of color, rotation, angle of view, rotation, scaling, translation and so on. The key is the choice of `show_state`. It determines what to do next:<p>
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic6.png)<p>
 And at the top of this file, it is initialized:
-```shell
+```c++
 uint8_t show_state = SHOW_ALL_POINTS_BELOW;
 ```
 We can adjust the parameter to change the cunrent display mode. We choose to show the points above. Keep looking, we are going to analyze the `drawAllPoints`.
@@ -141,7 +141,7 @@ According to the incoming parameters, it sets two parameters `circle_start` and 
 At last it is time to produce images. Every time it outputs all points at the same altitude then the next altitude. Under the initialization, points in the first quadrant are green, points in the second quadrant are red, points in the third quadrant are light blue and points in the fourth quadrant are dark blue.
 
 ### 4 Summary
-![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic9.jpg)<p>
+![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic9.png)<p>
 
 
 
