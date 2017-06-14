@@ -141,7 +141,7 @@ According to the incoming parameters, it sets two parameters `circle_start` and 
 At last it is time to produce images. Every time it outputs all points at the same altitude then the next altitude. Under the initialization, points in the first quadrant are green, points in the second quadrant are red, points in the third quadrant are light blue and points in the fourth quadrant are dark blue.
 
 ### 4 Summary
-![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic9.png)<p>
+![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic9.jpg)<p>
 
 
 
