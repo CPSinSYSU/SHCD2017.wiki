@@ -67,6 +67,7 @@ From the image above we can find our target easily even thought there are many n
 * Because the target is relativey far from lidar(>50m), we can neglect the points within 50m.
 
 Images below shows the filter and the range.
+
 | filter                                              | target range                                          |
 | --------------------------------------------------- | ----------------------------------------------------- |
 | ![](https://github.com/Luxiush/SHCD2017/blob/prj1lidar-G2/02%20lidar/wiki_img/filter_code.png) | ![](https://github.com/Luxiush/SHCD2017/blob/prj1lidar-G2/02%20lidar/wiki_img/target_range.png) |
