@@ -56,7 +56,7 @@ Height: adjust the corresponding distance, the vertical direction according to a
 ## Project analysis and summary
 ### 1 Everything starts from the Main function
 First lets start to analyze the **VelodyneViewer_main.cpp**,which is the beginning of the entire project where the main function is defined,
-```shell
+```c++
 char lidar_type[64] = "Velodyne-HDL-32E";
 ...
 LoadCfgVeloView(g_CfgVeloView, "./velodyne.ini");
@@ -66,7 +66,7 @@ The program begin to determine how many lines are of the current LiDAR. Our expe
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic1.png)<p>
 We can see there are some settings for the laser's maximum and minimum detection distances, and we can also adjust the parameters to realize our filter here.<br>
 After configuring the configuration file, we can see a lot of operations of threads. The process is very complex. In general, it creates a few threads and sets their priority and scheduling algorithms. Then extract a few key steps:
-```shell
+```c++
 pthread_create(&(g_socket_th), NULL, &(SocketThread), NULL);
 ...
 pthread_create(&(g_opengl_th), NULL, &(OpenGLThread), NULL);
@@ -140,8 +140,8 @@ According to the incoming parameters, it sets two parameters `circle_start` and 
 ![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic8.png)<p>
 At last it is time to produce images. Every time it outputs all points at the same altitude then the next altitude. Under the initialization, points in the first quadrant are green, points in the second quadrant are red, points in the third quadrant are light blue and points in the fourth quadrant are dark blue.
 
-### 4 Conclusion
-
+### 4 Summary
+![](https://github.com/smie14353227/shcd_2017/blob/master/final_pics/pic9.png)<p>
 
 
 
