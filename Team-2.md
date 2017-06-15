@@ -10,13 +10,7 @@ Yixuan Luo    | 罗逸轩 | 14353227
 Xiushun Lu    | 陆秀顺 | 14353222
 Shenduo Zhou  | 邹审度 | 14353438
 Junyv Zhou    | 周俊宇 | 14353430
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+---
 
 ## Conversion of LiDAR information 
 ### 1.Build Environment
@@ -90,14 +84,7 @@ First, read the angles and store them into temporary variables. Secondly, polar 
 We can see the following result at last:<p>
 ![](https://raw.githubusercontent.com/smie14353227/shcd_2017/master/lab1/pic2.jpg)<p>
 The data points are showed successfully.
-
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+---
 
 ## Measurement scheme on LiDAR(VLP16/HDL-32E)’s longest distance
 
@@ -113,13 +100,7 @@ Height: adjust the corresponding distance, the vertical direction according to a
 
 ### Reference
 [1] Su Chunyan.Research on the Method of Multi-parameter System Error Calibration of Airborne LIDAR[D].Chang'an University,Xi'an,China.2015.
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+---
 
 ## Data Analysis
 
@@ -160,14 +141,7 @@ The image above shows the points collected by the filters. Yellow lines are targ
 
 
 As pointed out in the picture, there is an obviously waving between `2292th` frame and `2488th` frame which means lidar reaches its max distance at these points. Thus, we take the average as the max distance expected: $ (94.1+91.7)/2 = 93m $
-
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+---
 
 ## Project analysis and summary
 ### 1 Everything starts from the Main function
