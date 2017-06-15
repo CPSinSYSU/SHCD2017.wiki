@@ -42,5 +42,4 @@ According to the online, radar distance accuracy < 2 cm, so every time we move t
 The angle from the angle of the ground level is the longest distance,and the distance in each direction in the radar sector should be measured again to reduce the error.
 
 #网盘链接
-<a href="http://pan.baidu.com/s/1c2pJNoo" target="_blank">课程总结</a>
-密码：u854
+<a href="http://pan.baidu.com/s/1sl8WgvN" target="_blank">课程总结</a>
