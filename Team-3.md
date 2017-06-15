@@ -83,6 +83,7 @@ we have some problems in configuration before writing.Some profiles is not in th
 
 ![](http://a4.qpic.cn/psb?/V13jFUDG3JAwon/Q8dsaan9CVwzPi7vDg1TsJxNgQ.dX0WT1nKfxEIXV24!/m/dGsBAAAAAAAA&ek=1&kp=1&pt=0&bo=dgKRAAAAAAARF8U!&tm=1497517200&sce=60-4-3&rf=0-0)
 
+在快速的运算中截下了一部分。
 tan10°=0.1763269...
 可以发现结果基本符合。
 
