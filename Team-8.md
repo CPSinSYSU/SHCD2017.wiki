@@ -33,3 +33,5 @@ Contact e-mail: 1322439358@qq.com
 ### At last we shall also find out the inflence of different materials:
 1. We use different sorts of blanks for the first step test.
 2. Find out the deviation cause by materials like wooden,plastic etc. 
+
+[小组期末报告（12点为准）](http://pan.baidu.com/s/1kUAodGN)
