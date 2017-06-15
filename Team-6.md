@@ -40,3 +40,7 @@ We open the radar after holding a small board back slowly until data acquisition
 According to the online, radar distance accuracy < 2 cm, so every time we move the board will be moved to 1 cm or 0.5 mm (can use tape measure,you don't have to every time to go again to test mobile distance), until it is concluded that the longest distance for the horizontal angel.
 ### Step4:
 The angle from the angle of the ground level is the longest distance,and the distance in each direction in the radar sector should be measured again to reduce the error.
+
+#网盘链接
+<a href="http://pan.baidu.com/s/1c2pJNoo" target="_blank">课程总结</a>
+密码：u854
