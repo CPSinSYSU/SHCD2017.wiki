@@ -77,7 +77,12 @@ we have some problems in configuration before writing.Some profiles is not in th
 
 最后剩下的点就全部都是箱子的点的了，可以把扫描到的非零的点全部用于计算。
 
-![](http://a2.qpic.cn/psb?/V13jFUDG3JAwon/FbdMLkCGlEQX2iKmSeeySC68ehwMj0cKMKiUjnh0S4s!/c/dFUBAAAAAAAA&ek=1&kp=1&pt=0&bo=GwMyAQAAAAADFxk!&tm=1497362400&sce=60-2-2&rf=0-0)
+![](http://a2.qpic.cn/psb?/V13jFUDG3JAwon/Lt2*s5sSPWahz6xVI*TL5mRVJ8JCCyUIGkudJ8D1gPY!/m/dHEAAAAAAAAA&ek=1&kp=1&pt=0&bo=zAJ2AQAAAAARF5k!&tm=1497517200&sce=60-4-3&rf=0-0)
 
-过滤的只剩下红色点，所以在绘图过程中，描点时对于红色点，打印出坐标，同时计算出横向距离并打印。
+因为蓝色点是我们所需要的，所以在画蓝点的时候，进行距离信息的打印，同时对于打印的每一帧记录一个Z的最大值z_max，然后计算其对应的水平距离distance，然后tan值为z_max/distance。将其与tan10°进行比较来进行验证。
+
+![](http://a4.qpic.cn/psb?/V13jFUDG3JAwon/Q8dsaan9CVwzPi7vDg1TsJxNgQ.dX0WT1nKfxEIXV24!/m/dGsBAAAAAAAA&ek=1&kp=1&pt=0&bo=dgKRAAAAAAARF8U!&tm=1497517200&sce=60-4-3&rf=0-0)
+
+tan10°=0.1763269...
+可以发现结果基本符合。
 
