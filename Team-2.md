@@ -37,7 +37,7 @@ z = distance*sin(a)
 
 Then how do we realize that in our codes? The section is in `recvPacket` of **velodyneDriver.cpp**. The sourc codes need to be modified are as follows:
 
-```
+```c++
 sin_theta = 0;				// 原始方位角
 cos_theta = 0;
 sin_ctheta = 0;
@@ -62,7 +62,7 @@ shotobj.pt[heightNO].i = 0;
 
 We can see that these values are initialized to zero.According to the formulas and annotation of codes above, we make the following modifications:
 
-```
+```c++
 sin_theta = sinAzimuth[rotational_pos];				// 原始方位角				
 cos_theta = cosAzimuth[rotational_pos];
 sin_ctheta = cor_sinAzimuth[firingNO][rotational_pos];
