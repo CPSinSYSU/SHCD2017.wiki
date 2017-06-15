@@ -18,12 +18,79 @@ Junyv Zhou    | 周俊宇 | 14353430
 <br>
 <br>
 
-## Report For LiDAR Driver
-1. According to the experimental document configuration the environment.
-2. Modify experimental code.
-3. Code simulation.
-4. Simulation results are shown below:
-![lab1 result.jpg](https://raw.githubusercontent.com/Daniel19950520/shcd_pics/master/lab1%20result.jpg)
+## Conversion of LiDAR information 
+### 1.Build Environment
+The process of building environmen can be referred to `02_LiDAR Driver` under wiki.We don't describe it again here.After it is built,we can run the project.
+
+### 2.Convert it to rectangular coordinates
+The raw data of LiDAR includes `intensity`, `distance`, `horizontal angle` and `vertical angle`.All we need to do is converting the points information in polar coordinates to those in rectangular coordinates.
+The principle are as follows:<p>
+![](https://raw.githubusercontent.com/smie14353227/shcd_2017/master/lab1/pic1.png)
+<p>
+We can understand it with the picture quickly.The conversion formulas are as follows:
+
+```
+x = distance*cos(a)*cos(b)
+y = distance*cos(a)*sin(b)
+z = distance*sin(a)
+```
+
+Then how do we realize that in our codes? The section is in `recvPacket` of **velodyneDriver.cpp**. The sourc codes need to be modified are as follows:
+
+```
+sin_theta = 0;				// 原始方位角
+cos_theta = 0;
+sin_ctheta = 0;
+cos_ctheta = 0;
+sin_omiga = 0;
+cos_omiga = 0;
+
+// 极坐标映射到直角坐标
+shotobj.pt[heightNO].x = 0;
+shotobj.pt[heightNO].y = 0;
+shotobj.pt[heightNO].z = 0;
+shotobj.pt[heightNO].x -= 0;
+shotobj.pt[heightNO].y += 0;
+
+// m to cm
+shotobj.pt[heightNO].x *= 0;
+shotobj.pt[heightNO].y *= 0;
+shotobj.pt[heightNO].z *= 0;
+
+shotobj.pt[heightNO].i = 0;
+```
+
+We can see that these values are initialized to zero.According to the formulas and annotation of codes above, we make the following modifications:
+
+```
+sin_theta = sinAzimuth[rotational_pos];				// 原始方位角				
+cos_theta = cosAzimuth[rotational_pos];
+sin_ctheta = cor_sinAzimuth[firingNO][rotational_pos];
+cos_ctheta = cor_cosAzimuth[firingNO][rotational_pos];
+sin_omiga = sin_vertCorrection[firingNO];
+cos_omiga = cos_vertCorrection[firingNO];
+
+// 极坐标映射到直角坐标
+shotobj.pt[heightNO].x = corredistance * cos_omiga * cos_ctheta;
+shotobj.pt[heightNO].y = corredistance * cos_omiga * sin_ctheta;
+shotobj.pt[heightNO].z = corredistance * sin_omiga + vert_offsetCorrection[firingNO];
+shotobj.pt[heightNO].x -= horiz_offsetCorrection[firingNO] * cos_ctheta;
+shotobj.pt[heightNO].y += horiz_offsetCorrection[firingNO] * sin_ctheta;
+
+// m to cm
+shotobj.pt[heightNO].x *= 100;
+shotobj.pt[heightNO].y *= 100;
+shotobj.pt[heightNO].z *= 100;
+
+shotobj.pt[heightNO].i = intensity;
+```
+
+First, read the angles and store them into temporary variables. Secondly, polar coordinates are converted to rectangular coordinates. Finally, there are units conversion and reading intensity.
+### 3.运行结果
+We can see the following result at last:<p>
+![](https://raw.githubusercontent.com/smie14353227/shcd_2017/master/lab1/pic2.jpg)<p>
+The data points are showed successfully.
+
 <br>
 <br>
 <br>
