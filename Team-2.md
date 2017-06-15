@@ -86,7 +86,7 @@ shotobj.pt[heightNO].i = intensity;
 ```
 
 First, read the angles and store them into temporary variables. Secondly, polar coordinates are converted to rectangular coordinates. Finally, there are units conversion and reading intensity.
-### 3.运行结果
+### 3.Result
 We can see the following result at last:<p>
 ![](https://raw.githubusercontent.com/smie14353227/shcd_2017/master/lab1/pic2.jpg)<p>
 The data points are showed successfully.
