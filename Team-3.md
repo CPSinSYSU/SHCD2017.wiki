@@ -12,6 +12,17 @@
 |Yunke Wu|14353320|
 |Jiakun Liang|14353163|
 
+|  Name  |  分工 |
+|--------|:-------------|
+|咸明达|实验配置与驱动代码修改，实验课pre|
+|陈益铭|测量方案设计与数据采集，理论课pre|
+|刘湘念|数据分析|
+|聂博雅|实验配置与驱动代码修改，实验课pre|
+|孟天翔|数据分析|
+|张亮军|测量方案设计与数据采集，理论课pre|
+|吴云柯|实验配置与驱动代码修改|
+|梁嘉坤|数据分析|
+
 ### LAB 02 LiDAR Driver
 ## comprehensive of the code
 First,we found that the code we need to finish is in the second loop,so what we should do is to translate the index in polar coordinates to that in rectangular coordinates.As we have calculated the equation in class,we only need to find out how to get the data such as distance and angle.Since that the TAs has provided us with some reminders,we use the arrays in PPT,and finish our job.
@@ -84,6 +95,6 @@ we have some problems in configuration before writing.Some profiles is not in th
 ![](http://a4.qpic.cn/psb?/V13jFUDG3JAwon/Q8dsaan9CVwzPi7vDg1TsJxNgQ.dX0WT1nKfxEIXV24!/m/dGsBAAAAAAAA&ek=1&kp=1&pt=0&bo=dgKRAAAAAAARF8U!&tm=1497517200&sce=60-4-3&rf=0-0)
 
 在快速的运算中截下了一部分。
-tan10°=0.1763269...
+arctan（0.177587） = 10.07°...
 可以发现结果基本符合。
 
