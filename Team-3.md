@@ -11,6 +11,7 @@
 |Liangjun Zhang|14353394|
 |Yunke Wu|14353320|
 |Jiakun Liang|14353163|
+|Jianhui Tan|14353278|
 
 |  Name  |  分工 |
 |--------|:-------------|
@@ -22,6 +23,7 @@
 |张亮军|测量方案设计与数据采集，理论课pre|
 |吴云柯|实验配置与驱动代码修改|
 |梁嘉坤|数据分析|
+|谭建辉|数据分析|
 
 ### LAB 02 LiDAR Driver
 ## comprehensive of the code
