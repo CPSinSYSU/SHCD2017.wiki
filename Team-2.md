@@ -89,16 +89,41 @@ The data points are showed successfully.
 ---
 
 ## Measurement scheme on LiDAR(HDL-32E)’s longest distance
+Our group are going to measure the longest distance of HDL-32E, and our analysis and scheme are as follows.
 
-### Introduction
-For the parameters given by LiDAR, such as longest detectable distance, maximum detectable height and minimum accuracy, we need to re-perform the precise measurement in order to obtain the accurate parameters of the lidar. This will ensure the accuracy of results after the experiment. This time we will design a Lidar on the accuracy of some of the parameters of the program.
+### Principle of Velodyne's Distance Measurement
+As we know, the principle of laser ranging is
 
-### Idea
-Calculate elevation accuracy: LiDAR data is discrete data points. When scanning the external environment, select multiple feature points on a flat road and measure the elevation of the feature points as a known elevation point. Finally, compared with the experimental point elevation of the LiDAR elevation data interpolation, the elevation accuracy of the LiDAR data is recorded after the calibration.
+![principle](https://raw.githubusercontent.com/LyingChild/shcd/master/PicForSHCD/principle.png)
 
-Distance: adjust the corresponding height, the horizontal direction according to a certain angle to collect multiple data packets, and then the data package were modeled, the model and the actual measured distance comparison.When the error exceeds a certain range, we get the actual maximum distance accuracy.
+The laser radar we used is HDL-32E, When working, it sends a short pulse of laser shot  in one direction, as follows
 
-Height: adjust the corresponding distance, the vertical direction according to a certain angle to collect multiple data packets, and then the data packet modeling, the model and the actual measurement of the height of the comparison. When the error exceeds a certain range, we get the actual maximum width accuracy.
+![lidar](https://raw.githubusercontent.com/LyingChild/shcd/master/PicForSHCD/lidar.png)
+
+HDL-32E records the time and direction of the laser shot. The laser shot will reflected back when it encounters the obstacles, and be received by the light sensor of the HDL-32E. At this time, the HDL-32E records the time to receive the laser, direction and intensity of the laser, in order to measure the characteristics of obstacles.
+
+### Parameter of Velodyne(HDL-32E)
+![1](https://raw.githubusercontent.com/LyingChild/shcd/master/PicForSHCD/图片1.png)
+
+From the above table we can see, the reference measurement distance given by HDL-32E is 70m. And its accuracy is 20mm, so a significantly difference will be made when things be moved at its longest distance.
+
+### Measurement scheme
+
+#### Environment and Tools
+
+  From the above analysis we know that HDL-32E's longest distance is greater than 70m, and from the user manual can know that it's about 80m-100m, so the place must be large enough for measurement and has as little as possible impact factors. So Consider the actual situation of our school, the most appropriate place should be football field.
+
+  HDL-32E laser's wavelength is 905nm, this wavelength of light will fade rapidly through the mist, and our measurements should be based on the normal situation, so the weather should be sunny or windy.
+
+  We need something that can be detected by the HDL-32E at a relatively long distance. We know that the horizontal angle resolution of the HDL-32E is 0.0625, calculate with tangent length formula of a circle and we can know that the width of the detected surface should be greater than 10 cm. Similarly, the high should be greater than 2m. So we need a positive size of 1m x 2m carton, we also need a trolley to move the carton easily and a 50m or 100m tape.
+
+  The details are as follows
+
+![tools](https://raw.githubusercontent.com/LyingChild/shcd/master/PicForSHCD/tools.png)
+
+#### Scheme
+
+
 
 ### Reference
 [1] Su Chunyan.Research on the Method of Multi-parameter System Error Calibration of Airborne LIDAR[D].Chang'an University,Xi'an,China.2015.
