@@ -122,8 +122,13 @@ From the above table we can see, the reference measurement distance given by HDL
 ![tools](https://raw.githubusercontent.com/LyingChild/shcd/master/PicForSHCD/tools.png)
 
 #### Scheme
+![](https://raw.githubusercontent.com/LyingChild/shcd/master/PicForSHCD/scheme.png)
 
-
+* Put the radar on the side of the football field. Ps.Be careful to avoid the impact of the goal
+* Use the trolley to carry the carton and move the trolley to the other side of the goal. Ps. Avoid radar, carton, goal in a straight line, prevent the goal from affecting the measurement results.
+* start measuring When radar and carton are about 70m apart
+* If you can observe the carton in the view at this time, continue to move the carton away from the radar, if you can not be observed in the view of the carton, this time move the carton near the radar, until the carton in the view looming.
+* take the point as the longest distance of the radar, use the tape to measure the distance, record data finally.
 
 ### Reference
 [1] Su Chunyan.Research on the Method of Multi-parameter System Error Calibration of Airborne LIDAR[D].Chang'an University,Xi'an,China.2015.
