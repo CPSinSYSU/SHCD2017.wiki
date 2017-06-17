@@ -88,7 +88,7 @@ The data points are showed successfully.
 
 ---
 
-## Measurement scheme on LiDAR(VLP16/HDL-32E)’s longest distance
+## Measurement scheme on LiDAR(HDL-32E)’s longest distance
 
 ### Introduction
 For the parameters given by LiDAR, such as longest detectable distance, maximum detectable height and minimum accuracy, we need to re-perform the precise measurement in order to obtain the accurate parameters of the lidar. This will ensure the accuracy of results after the experiment. This time we will design a Lidar on the accuracy of some of the parameters of the program.
