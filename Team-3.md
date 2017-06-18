@@ -102,3 +102,5 @@ we have some problems in configuration before writing.Some profiles is not in th
 arctan（0.177587） = 10.07°...
 可以发现结果基本符合。
 
+小组的基本资料在 [Team3.zip](https://pan.baidu.com/disk/home?errno=0&errmsg=Auth%20Login%20Sucess&&bduss=&ssnerror=0&#list/vmode=list&path=%2F).中
+
