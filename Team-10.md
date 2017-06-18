@@ -47,7 +47,6 @@ then we can convert the LiDAR data to Three-dimensional coordinates.
          *		followed by 32x3-byte data records.
          */
         // Each frame start with 0xEEFF || 0xDDFF(64线的第二个block)
-
         if (packet.blocks[block].start_identifier != UPPER_BANK)
         {
             return -1;
