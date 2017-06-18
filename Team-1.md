@@ -10,6 +10,7 @@ Fabin Liu |14353196
 Xiaoning Zhu |14353437
 Bingyao Huang |14353090
 Zepiao Han |14353078
+Feng Qi |14353253
 
 ## Report on LiDAR Driver
 1. We fellow the steps on the wiki and finish the cmake of the given project.
