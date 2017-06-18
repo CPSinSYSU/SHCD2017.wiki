@@ -37,7 +37,7 @@ Contact e-mail: 786745955@qq.com
 
 ![](http://a3.qpic.cn/psb?/V13tkfaJ4efPrA/wpotFRXGH9WeEUXFg16l9E.XSHqD3Luc4xHDhQcbS6w!/b/dBkBAAAAAAAA&bo=WwH.AAAAAAADB4Y!&rf=viewer_4)
 
-then we can convert the LiDAR data to Three-dimensional coordinates. 
+then we can convert the LiDAR data to Three-dimensional coordinates. Here is the code of recvPacket(), our purpose and the function can be known according to the comments. 
 
 ```
     for (unsigned block = 0; block < VELODYNE_NUM_BLOCKS_IN_ONE_PKT; block++)
@@ -57,7 +57,6 @@ then we can convert the LiDAR data to Three-dimensional coordinates.
          * integer between 0 and 35999. Divide this number by 100 to get degrees from 0 to 360
          */
         rotational_pos = packet.blocks[block].rotational_pos;        ///每次fire的旋转角
-
 
 		//计算每次shot中32条线 中的最远距离
 		float max_dist = 0.0;
@@ -86,7 +85,6 @@ then we can convert the LiDAR data to Three-dimensional coordinates.
                 distance = absf((packet.blocks[block].lasers[laser].distance) * DISTANCE_RESOLUTION);
                 corredistance = distance + distCorrection[firingNO];         //激光点距离
 
-
 				//记录32条线中的最大值
 				if (corredistance > max_dist)max_dist = corredistance;
 
@@ -112,8 +110,7 @@ then we can convert the LiDAR data to Three-dimensional coordinates.
 		cos_ctheta =  cor_cosAzimuth[firingNO][rotational_pos];
 		sin_omiga  =  sin_vertCorrection[firingNO];
 		cos_omiga  =  cos_vertCorrection[firingNO];		
-
-		
+	
                 // 极坐标映射到直角坐标
                 /*shotobj.pt[heightNO].x = 0;
                 shotobj.pt[heightNO].y = 0;
@@ -128,7 +125,6 @@ then we can convert the LiDAR data to Three-dimensional coordinates.
 		shotobj.pt[heightNO].x -=  horiz_offsetCorrection[firingNO] * cos_theta;
 		shotobj.pt[heightNO].y +=  horiz_offsetCorrection[firingNO] * sin_theta;
 		
-
                 // m to cm
                 /*shotobj.pt[heightNO].x *= 0;
                 shotobj.pt[heightNO].y *= 0;
@@ -174,7 +170,6 @@ then we can convert the LiDAR data to Three-dimensional coordinates.
          * 16线激光雷达一个block的第二个shot
          */
         }
-
 		//输出每次shot中的最大距离
 		//printf("%f\n", max_dist);
 		if (max_dist > max_distance)max_distance = max_dist;
