@@ -38,6 +38,151 @@ Contact e-mail: 786745955@qq.com
 ![](http://a3.qpic.cn/psb?/V13tkfaJ4efPrA/wpotFRXGH9WeEUXFg16l9E.XSHqD3Luc4xHDhQcbS6w!/b/dBkBAAAAAAAA&bo=WwH.AAAAAAADB4Y!&rf=viewer_4)
 
 then we can convert the LiDAR data to Three-dimensional coordinates. 
+
+`for (unsigned block = 0; block < VELODYNE_NUM_BLOCKS_IN_ONE_PKT; block++)
+    {
+        /*
+         *	Each data block begins with a two-byte start identifier,
+         *		then a two-byte azimuth value (rotational angle),
+         *		followed by 32x3-byte data records.
+         */
+        // Each frame start with 0xEEFF || 0xDDFF(64线的第二个block)
+
+        if (packet.blocks[block].start_identifier != UPPER_BANK)
+        {
+            return -1;
+        }
+        /*
+         * integer between 0 and 35999. Divide this number by 100 to get degrees from 0 to 360
+         */
+        rotational_pos = packet.blocks[block].rotational_pos;        ///每次fire的旋转角
+
+
+		//计算每次shot中32条线 中的最远距离
+		float max_dist = 0.0;
+
+        for (unsigned laser = 0; laser < VELODYNE_NUM_BEAMS_IN_ONE_BLOCK; laser++)
+        {
+
+            // 32线激光雷达 一个block就是一个shot
+            firingNO = laser;
+
+            heightNO = velodyne_firingOrder_to_heightOrder(firingNO);    //32个子弹对应的高度编号
+        #if 0
+            printf("DISTANCE_MAXIMUM=%d, DISTANCE_MINIMUM=%d\n",
+                   DISTANCE_MAXIMUM, DISTANCE_MINIMUM);
+        #endif
+            /*
+             *	1200 * 0.002 = 2.4m(DISTANCE_MINIMUM可能是车半径估值)
+             *	250  * 0.002 = 0.5m
+             *	60000 * 0.002 = 120m
+             */
+            //#define DISTANCE_MINIMUM	250
+            if (packet.blocks[block].lasers[laser].distance && packet.blocks[block].lasers[laser].distance<DISTANCE_MAXIMUM
+                    && packet.blocks[block].lasers[laser].distance && packet.blocks[block].lasers[laser].distance>DISTANCE_MINIMUM)
+            {
+                // contains two bytes of distance information in .2 centimeter(0.002m) increments
+                distance = absf((packet.blocks[block].lasers[laser].distance) * DISTANCE_RESOLUTION);
+                corredistance = distance + distCorrection[firingNO];         //激光点距离
+
+
+				//记录32条线中的最大值
+				if (corredistance > max_dist)max_dist = corredistance;
+
+                /*
+                 *	one byte of intensity information (0 – 255, with 255 being the most intense return).
+                 *	A zero return indicates no return up to 65 meters
+                 */
+
+                intensity = packet.blocks[block].lasers[laser].intensity;
+
+                /* START TODO: you need to fix the following code
+                 *
+                 */
+                /*sin_theta = 0;				// 原始方位角
+                cos_theta = 0;
+                sin_ctheta = 0;
+                cos_ctheta = 0;
+                sin_omiga = 0;
+                cos_omiga = 0;*/
+		sin_theta  =  sinAzimuth[rotational_pos];
+		cos_theta  =  cosAzimuth[rotational_pos];
+		sin_ctheta =  cor_sinAzimuth[firingNO][rotational_pos];
+		cos_ctheta =  cor_cosAzimuth[firingNO][rotational_pos];
+		sin_omiga  =  sin_vertCorrection[firingNO];
+		cos_omiga  =  cos_vertCorrection[firingNO];		
+
+		
+                // 极坐标映射到直角坐标
+                /*shotobj.pt[heightNO].x = 0;
+                shotobj.pt[heightNO].y = 0;
+                shotobj.pt[heightNO].z = 0;
+                shotobj.pt[heightNO].x -= 0;
+                shotobj.pt[heightNO].y += 0;*/
+
+		shotobj.pt[heightNO].x  =  corredistance * cos_omiga * cos_ctheta;
+		shotobj.pt[heightNO].y  =  corredistance * cos_omiga * sin_ctheta;
+		shotobj.pt[heightNO].z  =  corredistance * sin_omiga;
+
+		shotobj.pt[heightNO].x -=  horiz_offsetCorrection[firingNO] * cos_theta;
+		shotobj.pt[heightNO].y +=  horiz_offsetCorrection[firingNO] * sin_theta;
+		
+
+                // m to cm
+                /*shotobj.pt[heightNO].x *= 0;
+                shotobj.pt[heightNO].y *= 0;
+                shotobj.pt[heightNO].z *= 0;*/
+		shotobj.pt[heightNO].x *=  100.00;
+		shotobj.pt[heightNO].y *=  100.00;
+		shotobj.pt[heightNO].z *=  100.00;
+
+                //shotobj.pt[heightNO].i = 0;
+		shotobj.pt[heightNO].i   =  intensity;
+		
+                /* END TODO: you need to fix the above code
+                 *
+                 */
+                 
+                shotobj.pt[heightNO].point_type = POINT_TYPE_INITIAL;
+
+                // set circle id
+                shotobj.pt[heightNO].circleID = laser;
+                float pt_x = shotobj.pt[heightNO].x;
+                float pt_y = shotobj.pt[heightNO].y;
+                shotobj.pt[heightNO].rad = sqrt(pt_x*pt_x + pt_y*pt_y);
+                shotobj.pt[heightNO].tan_theta = pt_y / pt_x;
+            }
+            else
+            {
+                // like the center of Lidar
+                shotobj.pt[heightNO].x = 0;
+                shotobj.pt[heightNO].y = 0;
+                shotobj.pt[heightNO].z = 0;
+                shotobj.pt[heightNO].i = 0;
+                shotobj.pt[heightNO].point_type = POINT_TYPE_INITIAL;
+                shotobj.pt[heightNO].point_type |= POINT_TYPE_INVALID;
+            }
+            /*
+             * 16线激光雷达一个packet有24条laser，相邻2个shot归为一个block
+             *	scanobj.shots[i] 16线包含16个点
+             * for the 2rd shot in the same block, use the previous calculated Azimuth
+             */
+
+        /*
+         * scanobj.shots[i] 包含一个block的32个激光点数据(64线则包含相邻两个block的64个点)
+         * 16线激光雷达一个block的第二个shot
+         */
+        }
+
+		//输出每次shot中的最大距离
+		//printf("%f\n", max_dist);
+		if (max_dist > max_distance)max_distance = max_dist;
+
+        velodyne_data.shots.push_back(shotobj);
+    }
+		//输出每个包里面的距离最大值
+		if(max_distance>55.0)
+		printf("%f\n",max_distance);`
 <br/>
 ### Result
 <br/>&emsp;&emsp;  After the improvement of the functions, we run run.sh and replay the pcap data,the first graph is about the output of the terminal, the second one is the result of the Velodyne_viewer:
