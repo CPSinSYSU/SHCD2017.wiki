@@ -40,7 +40,7 @@ Contact e-mail: 786745955@qq.com
 then we can convert the LiDAR data to Three-dimensional coordinates. 
 
 `
-for (unsigned block = 0; block < VELODYNE_NUM_BLOCKS_IN_ONE_PKT; block++)
+    for (unsigned block = 0; block < VELODYNE_NUM_BLOCKS_IN_ONE_PKT; block++)
     {
         /*
          *	Each data block begins with a two-byte start identifier,
