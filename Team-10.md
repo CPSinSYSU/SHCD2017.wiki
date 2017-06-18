@@ -260,6 +260,6 @@ After confirming the point,we measure the distance between the Lidar and the box
 Our measurement may cause some error in the final distance. Since we get the final distance from the sum of the D-bm and D-m. If the box is not on  the dead ahead position, the final distance will less than the real diatance. Also the data trace process has some delay, the point that the box disappeared may be far away from the real disappeared point.
 
 
+基本资料 [Team10](http://pan.baidu.com/s/1ctRRdW)
 
-
-  http://pan.baidu.com/s/1ctRRdW
+ 
