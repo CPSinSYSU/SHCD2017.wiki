@@ -37,7 +37,7 @@ Contact e-mail: 786745955@qq.com
 
 ![](http://a3.qpic.cn/psb?/V13tkfaJ4efPrA/wpotFRXGH9WeEUXFg16l9E.XSHqD3Luc4xHDhQcbS6w!/b/dBkBAAAAAAAA&bo=WwH.AAAAAAADB4Y!&rf=viewer_4)
 
-then we can convert the LiDAR data to Three-dimensional coordinates. Here is the code of recvPacket(), our purpose and the function can be known according to the comments. 
+then we can convert the LiDAR data to Three-dimensional coordinates. Here is the code of recvPacket(), our purpose and the function can be known according to the comments. And we only used the output data which are larger than 55m as data filtration.
 
 ```
     for (unsigned block = 0; block < VELODYNE_NUM_BLOCKS_IN_ONE_PKT; block++)
