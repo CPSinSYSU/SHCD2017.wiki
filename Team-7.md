@@ -43,3 +43,8 @@ For the accuracy of the experimental results, we chose at least four of them, wh
     1.Place the radar in an open area and level it at a height of 10cm.
     2.Chose 12 kind of conditions, for each condition we use software to calculate the max distance and record them.
     3.Finally, we use many of max distances calculated and get the average of max distances as a result of longest distance the lader can detect.
+
+## Data Analysis
+### Data Filter
+Filter noise points 
+![rst](https://github.com/chuanhexie/markdownphoto/blob/master/20170618135318.jpg)
