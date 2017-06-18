@@ -44,6 +44,10 @@ For the accuracy of the experimental results, we chose at least four of them, wh
     2.Chose 12 kind of conditions, for each condition we use software to calculate the max distance and record them.
     3.Finally, we use many of max distances calculated and get the average of max distances as a result of longest distance the lader can detect.
 
+##The actual results
+The radar is expensive and the weather is too bad to use, so you don't  think about the weather. And then, in the actual measurement, you find a lot of problems. Although our cartons are already large, the radar relies on the scattering of light on the surface of the object, so the scattering performance on the surface of the object is high. But the measured results are unstable when they are far away. （result 59.6m use a tape measure）
+##Possible solutions
+Measuring vertical Angle: choose a building, mobile radar, let it just able to scan the full, again in front of the radar sheltered by a highly mobile known carton, carton height measurement and radar distance to get more accurate data. 
 ## Data Analysis
 ### Data Filter
 Filter noise points 
