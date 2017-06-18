@@ -1,7 +1,7 @@
 # 基于Velodyne 32线雷达的探测参数测量
-
-Contact e-mail: 908583676@qq.com<br>
 <strong><a href="http://pan.baidu.com/s/1slwLfqt">小组报告下载地址</strong><br>
+Contact e-mail: 908583676@qq.com
+
 名字          |学号
 --------------|-------
 卢锦涛(Leader)|14353216
