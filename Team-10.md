@@ -93,6 +93,18 @@ Finally we could find the point where the box will disappear. It is showing in f
 
 ![](http://a3.qpic.cn/psb?/V11wIoXg0U0Il1/oFjOD85farqqJiraYovSi8ThXMp0wcgsMEeoSIzPgqs!/b/dB8BAAAAAAAA&bo=XwSAAgAAAAADB*s!&rf=viewer_4)
 
+![](http://a2.qpic.cn/psb?/V11wIoXg0U0Il1/awYIndmAWv0rCkgIOlvG17QFqKKnknRUAxH5FQw*dGk!/m/dG0BAAAAAAAAnull&bo=3AK2AQAAAAADB0s!&rf=photolist&t=5)
+
+![](http://a2.qpic.cn/psb?/V11wIoXg0U0Il1/a5lFID1Eb8OcGolLsd4iyck.PAKJZlUOStFzspjyj84!/m/dG0BAAAAAAAAnull&bo=3AK2AQAAAAADB0s!&rf=photolist&t=5)
+
+![](http://a2.qpic.cn/psb?/V11wIoXg0U0Il1/ZGpAqJzu8GnR*tBTGXMFrzlzkbZ90S9ifreLw1VCDgs!/m/dG0BAAAAAAAAnull&bo=3AK2AQAAAAADB0s!&rf=photolist&t=5)
+
+![](http://a2.qpic.cn/psb?/V11wIoXg0U0Il1/nUXs1.Jo26HO34xQZcp3uyii*wRFTCrhtH5Hj4IgY4Y!/m/dG0BAAAAAAAAnull&bo=3AK2AQAAAAADB0s!&rf=photolist&t=5)
+
+![](http://a2.qpic.cn/psb?/V11wIoXg0U0Il1/cznYvS5ZCAhXiUknvEuv4ABfDVkidizINW*RoF3bECs!/m/dG0BAAAAAAAAnull&bo=3AK2AQAAAAADB0s!&rf=photolist&t=5)
+
+![](http://a2.qpic.cn/psb?/V11wIoXg0U0Il1/138Z1i9Qc7seV.TalGZddMaZ5e.gWOwGP7RfmIQOtVE!/m/dG0BAAAAAAAAnull&bo=3AK2AQAAAAADB0s!&rf=photolist&t=5)
+
 After confirming the point,we measure the distance between the Lidar and the box. But during the measurement, our tape was long enough to measure the distance. And we find that the box is near the midcourt line. So we measure the  distance between the midcourt line and the box (noted by D-bm). The sum of this distance and midcourt distance(noted by D-m) is the longest diatance of Lidar.
 
 
@@ -108,4 +120,3 @@ Our measurement may cause some error in the final distance. Since we get the fin
 
 
   
-
