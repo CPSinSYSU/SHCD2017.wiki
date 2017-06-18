@@ -180,7 +180,6 @@ then we can convert the LiDAR data to Three-dimensional coordinates. Here is the
 		if(max_distance>55.0)
 		printf("%f\n",max_distance);
 ```
-
 <br/>
 ### Result
 <br/>&emsp;&emsp;  After the improvement of the functions, we run run.sh and replay the pcap data,the first graph is about the output of the terminal, the second one is the result of the Velodyne_viewer:
