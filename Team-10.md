@@ -93,6 +93,7 @@ Finally we could find the point where the box will disappear. It is showing in f
 
 ![](http://a3.qpic.cn/psb?/V11wIoXg0U0Il1/oFjOD85farqqJiraYovSi8ThXMp0wcgsMEeoSIzPgqs!/b/dB8BAAAAAAAA&bo=XwSAAgAAAAADB*s!&rf=viewer_4)
 
+Output the maximum distance in every received data packet:
 ![](http://a2.qpic.cn/psb?/V11wIoXg0U0Il1/awYIndmAWv0rCkgIOlvG17QFqKKnknRUAxH5FQw*dGk!/m/dG0BAAAAAAAAnull&bo=3AK2AQAAAAADB0s!&rf=photolist&t=5)
 
 ![](http://a2.qpic.cn/psb?/V11wIoXg0U0Il1/a5lFID1Eb8OcGolLsd4iyck.PAKJZlUOStFzspjyj84!/m/dG0BAAAAAAAAnull&bo=3AK2AQAAAAADB0s!&rf=photolist&t=5)
