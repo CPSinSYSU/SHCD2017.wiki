@@ -112,6 +112,6 @@ There is the standard specifications of HDL-32E, followed by the picture:
 ![](http://i2.muimg.com/567571/0036a8da3bab03af.png)
 
 
-
+files: <http://pan.baidu.com/s/1hsuv9SK>"http://pan.baidu.com/s/1hsuv9SK"
 
 
