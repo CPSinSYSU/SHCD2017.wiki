@@ -116,6 +116,25 @@ There is the standard specifications of HDL-32E, followed by the picture:
 ![](http://i2.muimg.com/567571/0036a8da3bab03af.png)
 
 ## Data analysis
+### filter: keep a few points in front of the horizontal direction, then continue to print valid distance information.
+Horizontal filtering (keep 245~255 degrees)
+![](http://i.imgur.com/aHa2vn7.png)
+
+Vertical filtering (set last 23 data packet to 0)
+![](http://i.imgur.com/jTjUFKT.png)
+
+### Mark distance infomation in viewer
+In file "velodyneDraw", we have a function called "drawText".
+![](http://chuantu.biz/t5/131/1499685031x2028777097.png)
+
+### Mark moving box
+This depends on function "drawCircle", but we need to define it in .h file first before we use it. We set the furthest point as the center, and draw a circle with 5 radius to mark.
+Final result:
+
+![](http://chuantu.biz/t5/131/1499685558x2890191685.png)
+
+![](http://chuantu.biz/t5/131/1499685611x2890191685.png)
+
 
 files: <http://pan.baidu.com/s/1hsuv9SK>
 
