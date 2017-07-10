@@ -1,3 +1,4 @@
+files: <http://pan.baidu.com/s/1hsuv9SK>
 Contact e-mail: zhangshy28@mail2.sysu.edu.cn
 
 NAME          |ID
@@ -12,7 +13,6 @@ Bingyao Huang |14353090
 Zepiao Han |14353078
 Feng Qi |14353253
 
-files: <http://pan.baidu.com/s/1hsuv9SK>
 
 ## Report on LiDAR Driver
 1. We fellow the steps on the wiki and finish the cmake of the given project.
