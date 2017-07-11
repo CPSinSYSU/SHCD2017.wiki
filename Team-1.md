@@ -55,11 +55,19 @@ We use the drawText function in the file named velodyneDraw, however, we have to
 
 ### (3)	Label the moving box
 We use the function named drawCircle, although this function can be used directly, there is not this function in velodyneDraw.h
+
+![](http://chuantu.biz/t5/132/1499768512x2890191685.png)
 ### Final result
 
 ![](http://chuantu.biz/t5/131/1499685558x2890191685.png)
 
 ![](http://chuantu.biz/t5/131/1499685611x2890191685.png)
+
+So, we can know that the farthest position is at 105m from the figure, however, we regard the data more than two positions as the useful data.
+
+![](http://chuantu.biz/t5/132/1499768587x2890191685.png)
+
+So, the final result is 95.26m. And if we assume the car is about 2m heigh, so the farthest horizontal distance is about 95.24m.
 
 
 files: <http://pan.baidu.com/s/1hsuv9SK>
